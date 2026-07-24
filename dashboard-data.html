@@ -1,0 +1,1018 @@
+﻿<!-- Raw HTML Data Textareas (Isolated from tags clashes) -->
+    <textarea id="data-endividamento" style="display:none;"><!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RelatÃ³rio de Endividamento Brasileiro - Painel de Dados</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-primary: #0b0f19;
+            --bg-secondary: #111827;
+            --bg-card: #1f2937;
+            --text-primary: #f3f4f6;
+            --text-secondary: #9ca3af;
+            --accent-primary: #6366f1; /* Indigo */
+            --accent-secondary: #0ea5e9; /* Sky Blue */
+            --accent-success: #10b981; /* Emerald */
+            --accent-warning: #f59e0b; /* Amber */
+            --accent-danger: #ef4444; /* Red */
+            --border-color: #374151;
+            --font-display: 'Outfit', sans-serif;
+            --font-body: 'Inter', sans-serif;
+            --gradient-primary: linear-gradient(135deg, #6366f1 0%, #0ea5e9 100%);
+            --gradient-card-glow: linear-gradient(135deg, rgba(99, 102, 241, 0.15) 0%, rgba(14, 165, 233, 0.15) 100%);
+            --shadow-premium: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+            --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Light Mode Variable Overrides */
+        [data-theme="light"] {
+            --bg-primary: #f8fafc;
+            --bg-secondary: #ffffff;
+            --bg-card: #ffffff;
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --border-color: #e2e8f0;
+            --shadow-premium: 0 10px 30px -10px rgba(148, 163, 184, 0.3);
+            --gradient-card-glow: linear-gradient(135deg, rgba(99, 102, 241, 0.05) 0%, rgba(14, 165, 233, 0.05) 100%);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            font-family: var(--font-body);
+            line-height: 1.6;
+            transition: var(--transition-smooth);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+        }
+
+        /* Scrollbar styling */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-primary);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--border-color);
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--accent-primary);
+        }
+
+        /* Header section */
+        header {
+            background: var(--bg-secondary);
+            border-bottom: 1px solid var(--border-color);
+            padding: 1.5rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            transition: var(--transition-smooth);
+        }
+
+        .header-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .logo-icon {
+            font-size: 2rem;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .logo-text h1 {
+            font-family: var(--font-display);
+            font-size: 1.4rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        .logo-text span {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            display: block;
+            margin-top: -3px;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .theme-toggle-btn {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            padding: 0.6rem;
+            border-radius: 50%;
+            cursor: pointer;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            transition: var(--transition-smooth);
+            box-shadow: var(--shadow-premium);
+        }
+
+        .theme-toggle-btn:hover {
+            border-color: var(--accent-primary);
+            transform: scale(1.05);
+        }
+
+        /* Main Container */
+        main {
+            max-width: 1400px;
+            width: 100%;
+            margin: 2rem auto;
+            padding: 0 2rem;
+            flex-grow: 1;
+        }
+
+        /* Hero Banner Section */
+        .hero-banner {
+            background: var(--gradient-card-glow);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--shadow-premium);
+        }
+
+        .hero-banner::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(99, 102, 241, 0.15) 0%, transparent 70%);
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(99, 102, 241, 0.15);
+            color: var(--accent-primary);
+            padding: 0.4rem 1rem;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            border: 1px solid rgba(99, 102, 241, 0.2);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .hero-content h2 {
+            font-family: var(--font-display);
+            font-size: 2.2rem;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+        }
+
+        .hero-content p {
+            color: var(--text-secondary);
+            font-size: 1.05rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .sources-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+
+        .pill {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 500;
+        }
+
+        .pill i {
+            color: var(--accent-secondary);
+        }
+
+        /* Quick Stats Grid */
+        .quick-stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .stat-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1.25rem;
+            transition: var(--transition-smooth);
+            box-shadow: var(--shadow-premium);
+            position: relative;
+        }
+
+        .stat-card::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 4px;
+            height: 40%;
+            background: var(--accent-primary);
+            border-radius: 0 4px 4px 0;
+            transition: var(--transition-smooth);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--accent-primary);
+        }
+
+        .stat-card:hover::after {
+            height: 70%;
+        }
+
+        .stat-icon {
+            background: rgba(99, 102, 241, 0.1);
+            color: var(--accent-primary);
+            width: 54px;
+            height: 54px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .stat-card:nth-child(2) .stat-icon {
+            background: rgba(14, 165, 233, 0.1);
+            color: var(--accent-secondary);
+        }
+        .stat-card:nth-child(2)::after {
+            background: var(--accent-secondary);
+        }
+
+        .stat-card:nth-child(3) .stat-icon {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--accent-success);
+        }
+        .stat-card:nth-child(3)::after {
+            background: var(--accent-success);
+        }
+
+        .stat-info h3 {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--text-secondary);
+            margin-bottom: 0.25rem;
+        }
+
+        .stat-number {
+            font-family: var(--font-display);
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        .stat-trend {
+            font-size: 0.75rem;
+            margin-top: 0.25rem;
+            font-weight: 500;
+        }
+
+        .trend-up { color: var(--accent-danger); }
+        .trend-neutral { color: var(--text-secondary); }
+
+        /* Topics Navigation / Tabs */
+        .section-title {
+            font-family: var(--font-display);
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .section-title::before {
+            content: '';
+            display: inline-block;
+            width: 6px;
+            height: 24px;
+            background: var(--gradient-primary);
+            border-radius: 4px;
+        }
+
+        .topic-nav-container {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+            overflow-x: auto;
+            padding-bottom: 0.5rem;
+            scrollbar-width: thin;
+        }
+
+        .topic-tab {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            padding: 0.75rem 1.5rem;
+            border-radius: 12px;
+            cursor: pointer;
+            white-space: nowrap;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            transition: var(--transition-smooth);
+        }
+
+        .topic-tab:hover {
+            border-color: var(--accent-primary);
+            background: rgba(99, 102, 241, 0.05);
+        }
+
+        .topic-tab.active {
+            background: var(--gradient-primary);
+            color: #ffffff;
+            border-color: transparent;
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3);
+        }
+
+        /* Content Sections */
+        .content-container {
+            position: relative;
+        }
+
+        .topic-panel {
+            display: none;
+            animation: fadeIn 0.4s ease-out forwards;
+        }
+
+        .topic-panel.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Layout Grids */
+        .panel-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .panel-grid-2-1 {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 1.5rem;
+        }
+
+        @media (max-width: 968px) {
+            .panel-grid-2-1 {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Cards styling inside panels */
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: var(--shadow-premium);
+            transition: var(--transition-smooth);
+        }
+
+        .card:hover {
+            box-shadow: 0 15px 35px -10px rgba(0, 0, 0, 0.6);
+        }
+
+        .card h3 {
+            font-family: var(--font-display);
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 1.25rem;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .card h3 i {
+            color: var(--accent-primary);
+        }
+
+        .card p {
+            color: var(--text-secondary);
+            margin-bottom: 1.25rem;
+            font-size: 0.95rem;
+        }
+
+        /* SVG Visualization Components */
+        .chart-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 1.5rem 0;
+            position: relative;
+        }
+
+        .chart-legend {
+            margin-top: 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 0.85rem;
+        }
+
+        .legend-label {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-secondary);
+        }
+
+        .legend-color {
+            width: 12px;
+            height: 12px;
+            border-radius: 3px;
+        }
+
+        .legend-value {
+            font-weight: 600;
+            font-family: var(--font-display);
+        }
+
+        /* Custom progress bar list */
+        .progress-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+
+        .progress-item {
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+        }
+
+        .progress-item-header {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .progress-bar-bg {
+            background: var(--bg-primary);
+            height: 10px;
+            border-radius: 5px;
+            overflow: hidden;
+            width: 100%;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            border-radius: 5px;
+            background: var(--gradient-primary);
+            transition: width 1s ease-in-out;
+        }
+
+        /* Lists */
+        ul.custom-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.85rem;
+        }
+
+        ul.custom-list li {
+            position: relative;
+            padding-left: 1.75rem;
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+        }
+
+        ul.custom-list li strong {
+            color: var(--text-primary);
+        }
+
+        ul.custom-list li::before {
+            content: "\f058";
+            font-family: "Font Awesome 6 Free";
+            font-weight: 900;
+            position: absolute;
+            left: 0;
+            top: 2px;
+            color: var(--accent-success);
+        }
+
+        /* Warnings or Alerts */
+        .alert-box {
+            background: rgba(245, 158, 11, 0.08);
+            border: 1px solid rgba(245, 158, 11, 0.25);
+            border-radius: 12px;
+            padding: 1.25rem;
+            margin-top: 1.5rem;
+            display: flex;
+            gap: 1rem;
+        }
+
+        .alert-box.info {
+            background: rgba(99, 102, 241, 0.08);
+            border: 1px solid rgba(99, 102, 241, 0.25);
+        }
+
+        .alert-box i {
+            font-size: 1.5rem;
+            color: var(--accent-warning);
+        }
+
+        .alert-box.info i {
+            color: var(--accent-primary);
+        }
+
+        .alert-content h4 {
+            font-family: var(--font-display);
+            font-size: 1rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .alert-content p {
+            margin: 0;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        /* Legal / Privacy card detail */
+        .legal-stamp {
+            border: 1px dashed var(--border-color);
+            background: rgba(239, 68, 68, 0.03);
+            border-radius: 12px;
+            padding: 1.5rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .legal-stamp i {
+            font-size: 1.8rem;
+            color: var(--accent-danger);
+            margin-top: 0.2rem;
+        }
+
+        .legal-stamp h4 {
+            font-family: var(--font-display);
+            font-size: 1.1rem;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--bg-secondary);
+            border-top: 1px solid var(--border-color);
+            padding: 2rem;
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            margin-top: 4rem;
+        }
+
+        footer p {
+            margin-bottom: 0.5rem;
+        }
+        
+        .footer-logo {
+            font-family: var(--font-display);
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <div class="logo-area">
+                <i class="fa-solid fa-chart-line logo-icon"></i>
+                <div class="logo-text">
+                    <h1>BR-DATA</h1>
+                    <span>DossiÃª de FinanÃ§as Populacionais</span>
+                </div>
+            </div>
+            <div class="header-actions">
+                <button class="theme-toggle-btn" id="themeToggle" title="Alternar tema">
+                    <i class="fa-solid fa-sun" id="themeIcon"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main>
+        
+        <!-- Hero Banner -->
+        <section class="hero-banner">
+            <div class="hero-content">
+                <span class="hero-badge">AnÃ¡lise TemÃ¡tica 2026</span>
+                <h2>Endividamento da PopulaÃ§Ã£o Brasileira</h2>
+                <p>Este painel reÃºne e organiza os resultados estatÃ­sticos sobre o perfil do devedor e as principais modalidades de inadimplÃªncia no paÃ­s, integrando dados oficiais de pesquisas governamentais e painÃ©is de crÃ©dito privado.</p>
+                <div class="sources-pills">
+                    <div class="pill"><i class="fa-solid fa-building-columns"></i> Banco Central</div>
+                    <div class="pill"><i class="fa-solid fa-chart-pie"></i> IBGE / POF</div>
+                    <div class="pill"><i class="fa-solid fa-store"></i> CNC / PEIC</div>
+                    <div class="pill"><i class="fa-solid fa-shield-halved"></i> Serasa Experian</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quick Stats Grid -->
+        <section class="quick-stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fa-solid fa-house-chimney-user"></i>
+                </div>
+                <div class="stat-info">
+                    <h3>FamÃ­lias Endividadas</h3>
+                    <div class="stat-number">81,6%</div>
+                    <div class="stat-trend trend-up"><i class="fa-solid fa-arrow-trend-up"></i> Recorde HistÃ³rico (CNC)</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fa-solid fa-credit-card"></i>
+                </div>
+                <div class="stat-info">
+                    <h3>Principal Fonte</h3>
+                    <div class="stat-number">CartÃ£o</div>
+                    <div class="stat-trend trend-neutral"><i class="fa-solid fa-minus"></i> 84,5% do total de dÃ­vidas</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fa-solid fa-users"></i>
+                </div>
+                <div class="stat-info">
+                    <h3>Grupo CrÃ­tico</h3>
+                    <div class="stat-number">41 - 60</div>
+                    <div class="stat-trend trend-neutral">Anos (Fatia de 35,7%)</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Topics Navigation Tabs -->
+        <section class="section-title-wrapper">
+            <div class="section-title"><i class="fa-solid fa-folder-open"></i> NavegaÃ§Ã£o por TÃ³picos</div>
+            <div class="topic-nav-container">
+                <button class="topic-tab active" onclick="switchTab('tab-visao')">
+                    <i class="fa-solid fa-eye"></i> VisÃ£o Geral
+                </button>
+                <button class="topic-tab" onclick="switchTab('tab-perfil')">
+                    <i class="fa-solid fa-user-gear"></i> Perfil DemogrÃ¡fico
+                </button>
+                <button class="topic-tab" onclick="switchTab('tab-fontes')">
+                    <i class="fa-solid fa-money-bill-transfer"></i> Fontes & Tipos
+                </button>
+                <button class="topic-tab" onclick="switchTab('tab-legal')">
+                    <i class="fa-solid fa-scale-balanced"></i> Sigilo & RestriÃ§Ãµes
+                </button>
+            </div>
+        </section>
+
+        <!-- Content Panels -->
+        <section class="content-container">
+
+            <!-- Panel 1: VisÃ£o Geral -->
+            <div id="tab-visao" class="topic-panel active">
+                <div class="panel-grid-2-1">
+                    <div class="card">
+                        <h3><i class="fa-solid fa-file-invoice-dollar"></i> O CenÃ¡rio da InadimplÃªncia</h3>
+                        <p>O monitoramento do endividamento brasileiro Ã© um effort conjunto que envolve indicadores de fluxo financeiro, percepÃ§Ã£o orÃ§amentÃ¡ria e registros de crÃ©ditos em aberto.</p>
+                        <p>Diferente de outras crises, o endividamento atual afeta de forma ampla a classe mÃ©dia e a populaÃ§Ã£o de menor renda, que utilizam instrumentos financeiros de curto prazo para complementar rendimentos mensais em itens de sobrevivÃªncia bÃ¡sica.</p>
+                        
+                        <ul class="custom-list">
+                            <li><strong>Pesquisa Peic (CNC):</strong> Analisa o endividamento ativo (crÃ©ditos parcelados contratados pelas famÃ­lias, estejam eles em dia ou nÃ£o). Em 2026, atingiu o teto histÃ³rico de 81,6% de famÃ­lias endividadas.</li>
+                            <li><strong>Pesquisa POF (IBGE):</strong> A Pesquisa de OrÃ§amentos Familiares foca na avaliaÃ§Ã£o subjetiva da capacidade de fechar as contas. Revela que grande parte das famÃ­lias de baixa renda vivem com dificuldade ou muita dificuldade para quitar as despesas ordinÃ¡rias.</li>
+                            <li><strong>Mapa de InadimplÃªncia (Serasa):</strong> Avalia o cadastro negativo (nome restrito por contas nÃ£o pagas), onde quase metade da populaÃ§Ã£o adulta do paÃ­s possui alguma pendÃªncia em aberto.</li>
+                        </ul>
+                    </div>
+
+                    <div class="card" style="display: flex; flex-direction: column; justify-content: space-between;">
+                        <div>
+                            <h3><i class="fa-solid fa-triangle-exclamation"></i> Fatores de Risco</h3>
+                            <p>Principais causadores da inadimplÃªncia citados em pesquisas de orÃ§amento domÃ©stico:</p>
+                        </div>
+                        <div class="progress-list">
+                            <div class="progress-item">
+                                <div class="progress-item-header">
+                                    <span>Desemprego / Perda de Renda</span>
+                                    <span>38%</span>
+                                </div>
+                                <div class="progress-bar-bg">
+                                    <div class="progress-bar-fill" style="width: 38%;"></div>
+                                </div>
+                            </div>
+                            <div class="progress-item">
+                                <div class="progress-item-header">
+                                    <span>Gastos Emergenciais</span>
+                                    <span>24%</span>
+                                </div>
+                                <div class="progress-bar-bg">
+                                    <div class="progress-bar-fill" style="width: 24%; background: var(--accent-secondary);"></div>
+                                </div>
+                            </div>
+                            <div class="progress-item">
+                                <div class="progress-item-header">
+                                    <span>Falta de Planejamento</span>
+                                    <span>18%</span>
+                                </div>
+                                <div class="progress-bar-bg">
+                                    <div class="progress-bar-fill" style="width: 18%; background: var(--accent-warning);"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Panel 2: Perfil DemogrÃ¡fico -->
+            <div id="tab-perfil" class="topic-panel">
+                <div class="panel-grid">
+                    <!-- Faixa EtÃ¡ria -->
+                    <div class="card">
+                        <h3><i class="fa-solid fa-cake-candles"></i> DistribuiÃ§Ã£o por Idade</h3>
+                        <p>O perfil etÃ¡rio da inadimplÃªncia aponta que as faixas intermediÃ¡rias, responsÃ¡veis pelo sustento dos lares, lideram os cadastros de restriÃ§Ã£o.</p>
+                        
+                        <div class="chart-container">
+                            <!-- SVG Donut Chart for Age Groups -->
+                            <svg width="200" height="200" viewBox="0 0 42 42" class="donut">
+                                <circle class="donut-hole" cx="21" cy="21" r="15.91549430918954" fill="transparent"></circle>
+                                <circle class="donut-ring" cx="21" cy="21" r="15.91549430918954" fill="transparent" stroke="var(--border-color)" stroke-width="3"></circle>
+                                
+                                <!-- Segment 1: 41-60 anos (35.7%) -->
+                                <circle class="donut-segment" cx="21" cy="21" r="15.91549430918954" fill="transparent" stroke="var(--accent-primary)" stroke-width="3" stroke-dasharray="35.7 64.3" stroke-dashoffset="25"></circle>
+                                
+                                <!-- Segment 2: 26-40 anos (33.3%) -->
+                                <circle class="donut-segment" cx="21" cy="21" r="15.91549430918954" fill="transparent" stroke="var(--accent-secondary)" stroke-width="3" stroke-dasharray="33.3 66.7" stroke-dashoffset="89.3"></circle>
+                                
+                                <!-- Segment 3: Outras faixas (31.0%) -->
+                                <circle class="donut-segment" cx="21" cy="21" r="15.91549430918954" fill="transparent" stroke="var(--accent-success)" stroke-width="3" stroke-dasharray="31 69" stroke-dashoffset="56"></circle>
+                            </svg>
+                        </div>
+
+                        <div class="chart-legend">
+                            <div class="legend-item">
+                                <div class="legend-label">
+                                    <div class="legend-color" style="background: var(--accent-primary);"></div>
+                                    <span>41 a 60 Anos</span>
+                                </div>
+                                <span class="legend-value">35,7%</span>
+                            </div>
+                            <div class="legend-item">
+                                <div class="legend-label">
+                                    <div class="legend-color" style="background: var(--accent-secondary);"></div>
+                                    <span>26 a 40 Anos</span>
+                                </div>
+                                <span class="legend-value">33,3%</span>
+                            </div>
+                            <div class="legend-item">
+                                <div class="legend-label">
+                                    <div class="legend-color" style="background: var(--accent-success);"></div>
+                                    <span>Jovens (<25) e Idosos (+60)</span>
+                                </div>
+                                <span class="legend-value">31,0%</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- GÃªnero -->
+                    <div class="card">
+                        <h3><i class="fa-solid fa-venus-mars"></i> AnÃ¡lise por GÃªnero</h3>
+                        <p>O perfil por gÃªnero reflete desigualdades estruturais de rendimento e chefia familiar.</p>
+                        
+                        <div class="chart-container">
+                            <svg width="200" height="200" viewBox="0 0 42 42" class="donut">
+                                <circle class="donut-hole" cx="21" cy="21" r="15.91549430918954" fill="transparent"></circle>
+                                <circle class="donut-ring" cx="21" cy="21" r="15.91549430918954" fill="transparent" stroke="var(--border-color)" stroke-width="3"></circle>
+                                
+                                <!-- Mulheres: 50.6% -->
+                                <circle class="donut-segment" cx="21" cy="21" r="15.91549430918954" fill="transparent" stroke="#ec4899" stroke-width="3" stroke-dasharray="50.6 49.4" stroke-dashoffset="25"></circle>
+                                <!-- Homens: 49.4% -->
+                                <circle class="donut-segment" cx="21" cy="21" r="15.91549430918954" fill="transparent" stroke="#3b82f6" stroke-width="3" stroke-dasharray="49.4 50.6" stroke-dashoffset="74.4"></circle>
+                            </svg>
+                        </div>
+
+                        <div class="chart-legend">
+                            <div class="legend-item">
+                                <div class="legend-label">
+                                    <div class="legend-color" style="background: #ec4899;"></div>
+                                    <span>Mulheres</span>
+                                </div>
+                                <span class="legend-value">50,6%</span>
+                            </div>
+                            <div class="legend-item">
+                                <div class="legend-label">
+                                    <div class="legend-color" style="background: #3b82f6;"></div>
+                                    <span>Homens</span>
+                                </div>
+                                <span class="legend-value">49,4%</span>
+                            </div>
+                        </div>
+                        
+                        <div class="alert-box info" style="margin-top: 1rem; padding: 0.8rem;">
+                            <i class="fa-solid fa-circle-info" style="font-size: 1.1rem; margin-top: 2px;"></i>
+                            <div class="alert-content">
+                                <p style="margin: 0; font-size: 0.8rem; line-height: 1.3;">Apesar de liderarem na inadimplÃªncia, as mulheres sÃ£o as mais propensas a fechar acordos de liquidaÃ§Ã£o e negociaÃ§Ã£o de dÃ­vidas ativas.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ProfissÃ£o e Renda -->
+                    <div class="card">
+                        <h3><i class="fa-solid fa-briefcase"></i> Impacto da ProfissÃ£o e Renda</h3>
+                        <p>A correlaÃ§Ã£o direta entre o endividamento crÃ­tico e o perfil ocupacional estÃ¡ atrelada Ã  volatilidade salarial:</p>
+                        
+                        <ul class="custom-list">
+                            <li><strong>Renda Base:</strong> A inadimplÃªncia Ã© extremamente maior e mais persistente em famÃ­lias com renda domiciliar de atÃ© **3 salÃ¡rios mÃ­nimos**.</li>
+                            <li><strong>Setores CrÃ­ticos:</strong> Trabalhadores informais, prestadores de serviÃ§os terceirizados, autÃ´nomos e comÃ©rcio varejista mostram maior recorrÃªncia de atrasos.</li>
+                            <li><strong>Servidores PÃºblicos e Aposentados:</strong> Possuem alta taxa de consignaÃ§Ãµes. Embora tenham menor inadimplÃªncia absoluta devido ao desconto em folha, possuem um alto comprometimento da renda bruta com pagamentos futuros.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Panel 3: Fontes e Tipos de DÃ­vida -->
+            <div id="tab-fontes" class="topic-panel">
+                <div class="panel-grid-2-1">
+                    <div class="card">
+                        <h3><i class="fa-solid fa-money-bill-wave"></i> Origem e Modalidade do Endividamento</h3>
+                        <p>O mercado de crÃ©dito de curto prazo no varejo e as despesas estruturais bÃ¡sicas determinam a matriz da dÃ­vida brasileira.</p>
+                        
+                        <div class="progress-list" style="margin-top: 1.5rem;">
+                            <div class="progress-item">
+                                <div class="progress-item-header">
+                                    <span>CartÃ£o de CrÃ©dito</span>
+                                    <span>84,5%</span>
+                                </div>
+                                <div class="progress-bar-bg" style="height: 12px;">
+                                    <div class="progress-bar-fill" style="width: 84.5%;"></div>
+                                </div>
+                            </div>
+                            <div class="progress-item">
+                                <div class="progress-item-header">
+                                    <span>Bancos e Financeiras (CrÃ©dito Pessoal, Financiamentos)</span>
+                                    <span>47,0%</span>
+                                </div>
+                                <div class="progress-bar-bg" style="height: 12px;">
+                                    <div class="progress-bar-fill" style="width: 47%; background: var(--accent-secondary);"></div>
+                                </div>
+                            </div>
+                            <div class="progress-item">
+                                <div class="progress-item-header">
+                                    <span>Contas BÃ¡sicas (ConcessionÃ¡rias de Ãgua, Luz, GÃ¡s)</span>
+                                    <span>22,0%</span>
+                                </div>
+                                <div class="progress-bar-bg" style="height: 12px;">
+                                    <div class="progress-bar-fill" style="width: 22%; background: var(--accent-warning);"></div>
+                                </div>
+                            </div>
+                            <div class="progress-item">
+                                <div class="progress-item-header">
+                                    <span>CarnÃªs de Loja e ComÃ©rcio Direto</span>
+                                    <span>16,5%</span>
+                                </div>
+                                <div class="progress-bar-bg" style="height: 12px;">
+                                    <div class="progress-bar-fill" style="width: 16.5%; background: var(--accent-success);"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h3><i class="fa-solid fa-server"></i> Fontes Governamentais vs Privadas</h3>
+                        <p><strong>Banco Central (Privado BancÃ¡rio):</strong> ReÃºne a maior taxa de endividamento oneroso (cheque especial, rotativo do cartÃ£o e emprÃ©stimo pessoal).</p>
+                        <p><strong>Bancos PÃºblicos (CEF e Banco do Brasil):</strong> Concentram as carteiras de financiamento imobiliÃ¡rio de longo prazo e programas de crÃ©dito subsidiados pelo governo federal.</p>
+                        <p><strong>Governo (DÃ­vida TributÃ¡ria):</strong> Menos rastreada nas pesquisas de endividamento mensal por nÃ£o constar diretamente no SPC/Serasa habitual, mas afeta o orÃ§amento via processos de execuÃ§Ã£o de IPTU, IPVA ou impostos estaduais/federais.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Panel 4: Sigilo e RestriÃ§Ãµes -->
+            <div id="tab-legal" class="topic-panel">
+                <div class="card">
+                    <h3><i class="fa-solid fa-shield-halved"></i> ProteÃ§Ã£o de Dados e Tratamento de CPF / CNPJ</h3>
+                    <p>O acesso a registros individualizados contendo dados cadastrais como **CPF (Cadastro de Pessoas FÃ­sicas)** ou **CNPJ (Cadastro Nacional da Pessoa JurÃ­dica)** Ã© protegido por uma sÃ©rie de prerrogativas jurÃ­dicas em territÃ³rio nacional.</p>
+                    
+                    <div class="panel-grid" style="margin-top: 1.5rem; margin-bottom: 1.5rem;">
+                        <div class="legal-stamp">
+                            <i class="fa-solid fa-fingerprint"></i>
+                            <div>
+                                <h4>Sigilo EstatÃ­stico</h4>
+                                <p>Regulado pela <strong>Lei nÂº 5.534/1970</strong>. O IBGE nÃ£o disponibiliza microdados que permitam a identificaÃ§Ã£o direta ou indireta de informantes e respondentes das pesquisas socioeconÃ´micas.</p>
+                            </div>
+                        </div>
+
+                        <div class="legal-stamp" style="background: rgba(99, 102, 241, 0.03);">
+                            <i class="fa-solid fa-lock" style="color: var(--accent-primary);"></i>
+                            <div>
+                                <h4>Sigilo BancÃ¡rio</h4>
+                                <p>Gerido pela <strong>Lei Complementar nÂº 105/2001</strong>. Protege as relaÃ§Ãµes financeiras de indivÃ­duos registradas no sistema do Banco Central do Brasil (SGS/SCR), proibindo qualquer acesso pÃºblico nÃ£o autorizado.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="alert-box info">
+                        <i class="fa-solid fa-triangle-exclamation" style="color: var(--accent-danger);"></i>
+                        <div class="alert-content">
+                            <h4 style="color: var(--text-primary);">Acesso Privado Legalizado</h4>
+                            <p>Se vocÃª necessita consultar o seu histÃ³rico pessoal ou dados de uma empresa da qual Ã© proprietÃ¡rio com uso de CPF/CNPJ, Ã© preciso autenticar-se na plataforma digital <strong>Registrato</strong> do Banco Central do Brasil ou nas Ã¡reas logadas dos birÃ´s privados (Serasa Consumidor ou SPC Brasil).</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-logo">BR-DATA DossiÃª</div>
+        <p>Dados compilados a partir de pesquisas pÃºblicas do IBGE (POF), Banco Central do Brasil (SGS) e CNC (Peic).</p>
+        <p>&copy; 2026 BR-DATA. Todos os direitos reservados.</p>
+    </footer>
+
+    <!-- Vanilla Javascript for logic and theme toggle -->
+    

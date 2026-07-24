@@ -1,0 +1,401 @@
+:root {
+    --bg-primary: #040d14; /* Escuro profundo para barra lateral primária */
+    --bg-secondary: #07111a; /* Ligeiramente mais claro para a secundária */
+    --bg-main: #050e16; /* Fundo principal */
+    --text-muted: #5c6c80;
+    --text-active: #ffffff;
+    --border-color: rgba(255, 255, 255, 0.08);
+    --hover-bg: rgba(255, 255, 255, 0.03);
+    --dot-color: rgba(255, 255, 255, 0.04);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    background-color: var(--bg-main);
+    color: var(--text-muted);
+    height: 100vh;
+    overflow: hidden;
+}
+
+.app-container {
+    display: flex;
+    height: 100vh;
+}
+
+/* =========================================
+   Primary Sidebar
+   ========================================= */
+.primary-sidebar {
+    width: 80px;
+    background-color: var(--bg-primary);
+    border-right: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 24px 0;
+    z-index: 10;
+}
+
+.top-icons, .bottom-icons {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.icon-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 12px 0;
+    cursor: pointer;
+    position: relative;
+    color: var(--text-muted);
+    transition: all 0.2s ease;
+}
+
+.icon-item i {
+    font-size: 22px;
+    margin-bottom: 6px;
+}
+
+.icon-label {
+    font-size: 10px;
+    text-align: center;
+    opacity: 0;
+    height: 0;
+    margin-top: 0;
+    visibility: hidden;
+    transition: all 0.2s ease;
+}
+
+.primary-sidebar:hover .icon-label {
+    opacity: 1;
+    height: 12px;
+    margin-top: 4px;
+    visibility: visible;
+}
+
+.icon-item[data-tooltip]::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    left: 100%;
+    margin-left: 12px;
+    background-color: var(--bg-secondary);
+    color: var(--text-active);
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 500;
+    border: 1px solid var(--border-color);
+    white-space: nowrap;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.2s ease;
+    z-index: 100;
+    pointer-events: none;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+}
+
+.icon-item[data-tooltip]:hover::after {
+    opacity: 1;
+    visibility: visible;
+}
+
+.icon-item:hover {
+    color: var(--text-active);
+    background-color: var(--hover-bg);
+}
+
+.icon-item.active {
+    color: var(--text-active);
+}
+
+.icon-item.active .active-indicator {
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 3px;
+    height: 24px;
+    background-color: #d1b280; /* Tom pastel puxado pro dourado como na imagem */
+    border-radius: 0 4px 4px 0;
+}
+
+.icon-item.logo i {
+    color: #d1b280; /* Cor do ícone logo do G4OS */
+    font-size: 26px;
+    margin-bottom: 24px;
+}
+
+.icon-item.logo:hover {
+    background-color: transparent;
+}
+
+/* =========================================
+   Secondary Sidebar
+   ========================================= */
+.secondary-sidebar {
+    width: 340px;
+    background-color: var(--bg-secondary);
+    border-right: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+.sidebar-top {
+    padding: 24px;
+}
+
+.btn-primary {
+    width: 100%;
+    background-color: transparent;
+    border: 1px solid var(--border-color);
+    color: var(--text-active);
+    padding: 12px 16px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+    transition: background-color 0.2s;
+}
+
+.btn-primary:hover {
+    background-color: var(--hover-bg);
+}
+
+.btn-primary i {
+    font-size: 18px;
+}
+
+.sidebar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 32px;
+    margin-bottom: 16px;
+}
+
+.sidebar-header h2 {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    color: var(--text-muted);
+}
+
+.header-actions {
+    display: flex;
+    gap: 14px;
+}
+
+.header-actions i {
+    cursor: pointer;
+    font-size: 18px;
+    transition: color 0.2s;
+}
+
+.header-actions i:hover {
+    color: var(--text-active);
+}
+
+.tabs {
+    display: flex;
+    gap: 20px;
+    border-bottom: 1px solid var(--border-color);
+    margin-bottom: 24px;
+}
+
+.tab {
+    font-size: 13px;
+    padding-bottom: 10px;
+    cursor: pointer;
+    position: relative;
+    transition: color 0.2s;
+}
+
+.tab:hover {
+    color: var(--text-active);
+}
+
+.tab.active {
+    color: var(--text-active);
+    font-weight: 500;
+}
+
+.tab.active::after {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background-color: var(--text-active);
+}
+
+.tags-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+.tags-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.tags-title:hover {
+    color: var(--text-active);
+}
+
+.tags-title i {
+    font-size: 16px;
+}
+
+.tags-actions {
+    display: flex;
+    gap: 12px;
+}
+
+.tags-actions i {
+    cursor: pointer;
+    font-size: 16px;
+    transition: color 0.2s;
+}
+
+.tags-actions i:hover {
+    color: var(--text-active);
+}
+
+/* Empty State na Sidebar */
+.sidebar-content-empty {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    text-align: center;
+}
+
+.empty-icon {
+    margin-bottom: 16px;
+}
+
+.empty-icon i {
+    font-size: 48px;
+    color: var(--text-muted);
+    opacity: 0.4;
+}
+
+.empty-title {
+    color: var(--text-active);
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 8px;
+}
+
+.empty-subtitle {
+    font-size: 12px;
+    margin-bottom: 24px;
+}
+
+.btn-secondary {
+    background-color: transparent;
+    border: 1px solid var(--border-color);
+    color: var(--text-active);
+    padding: 8px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 13px;
+    transition: background-color 0.2s;
+}
+
+.btn-secondary:hover {
+    background-color: var(--hover-bg);
+}
+
+/* User Profile no final da Sidebar */
+.user-profile {
+    display: flex;
+    align-items: center;
+    padding: 20px 24px;
+    border-top: 1px solid var(--border-color);
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.user-profile:hover {
+    background-color: var(--hover-bg);
+}
+
+.avatar {
+    width: 26px;
+    height: 26px;
+    background-color: #f0f0f0;
+    color: #000;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 600;
+    margin-right: 12px;
+}
+
+.user-name {
+    font-size: 13px;
+    color: var(--text-active);
+    flex: 1;
+}
+
+.user-profile i {
+    font-size: 14px;
+}
+
+/* =========================================
+   Main Content Area
+   ========================================= */
+.main-content {
+    flex: 1;
+    background-color: var(--bg-main);
+    /* Criando o grid de pontos sutis */
+    background-image: radial-gradient(var(--dot-color) 1px, transparent 1px);
+    background-size: 40px 40px;
+    background-position: 0 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.main-empty-state {
+    font-size: 14px;
+    color: var(--text-muted);
+}
+.secondary-sidebar {
+    transition: width 0.3s ease, padding 0.3s ease;
+    overflow: hidden;
+}
+
+.secondary-sidebar.collapsed {
+    width: 0 !important;
+    padding: 0 !important;
+    border-right: none;
+}

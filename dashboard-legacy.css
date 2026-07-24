@@ -1,0 +1,476 @@
+﻿
+        /* legacy root variables removed */
+
+        /* legacy wildcard removed */
+
+        /* legacy body removed */
+
+        /* Sidebar Clean Layout */
+        .sidebar {
+            width: 300px;
+            background-color: var(--bg-sidebar);
+            height: 100vh;
+            border-right: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            user-select: none;
+            flex-shrink: 0;
+            transition: width 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+            overflow: hidden;
+        }
+
+        .sidebar.collapsed {
+            width: 0;
+            border-right: none;
+        }
+
+        .sidebar-header {
+            padding: 24px 20px 16px;
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--text-active);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .sidebar-content {
+            flex: 1;
+            overflow-y: auto;
+            padding: 14px 8px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .sidebar-content::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .sidebar-content::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 2px;
+        }
+
+        /* Interactive Folder Row */
+        .folder-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 8px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            color: var(--text-active);
+            font-weight: 600;
+            font-size: 13.5px;
+            transition: background 0.2s ease;
+        }
+
+        .folder-row:hover {
+            background-color: rgba(255, 255, 255, 0.02);
+        }
+
+        .folder-info {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            min-width: 0;
+            flex: 1;
+        }
+
+        .folder-info .arrow {
+            font-size: 12px;
+            color: var(--text-muted);
+            transition: transform 0.2s ease;
+            flex-shrink: 0;
+        }
+
+        .folder-row.collapsed .arrow {
+            transform: rotate(-90deg);
+        }
+
+        .folder-info .folder-icon {
+            font-size: 18px;
+            color: var(--text-muted);
+            flex-shrink: 0;
+        }
+
+        .folder-name-text {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .folder-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            opacity: 0;
+            transition: opacity 0.2s ease;
+        }
+
+        .folder-row:hover .folder-actions {
+            opacity: 1;
+        }
+
+        .folder-actions svg {
+            width: 14px;
+            height: 14px;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: color 0.15s ease;
+        }
+
+        .folder-actions svg:hover {
+            color: var(--text-active);
+        }
+
+        /* Nested Files under Folders (indented block) */
+        .folder-contents {
+            display: block;
+        }
+
+        .folder-contents.collapsed {
+            display: none;
+        }
+
+        /* Nested File Item (matching the screenshot) */
+        .nested-file-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 8px 12px;
+            margin: 2px 0 2px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            position: relative;
+        }
+
+        .nested-file-item:hover {
+            background-color: rgba(255, 255, 255, 0.02);
+        }
+
+        .nested-file-item.active {
+            background-color: #252526; /* Gray container box from screenshot */
+            color: var(--text-active);
+        }
+
+        .nested-file-left {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            min-width: 0;
+            flex: 1;
+        }
+
+        .nested-file-left .arrow-icon {
+            font-size: 14px;
+            color: var(--text-muted);
+            flex-shrink: 0;
+        }
+
+        .nested-file-item.active .arrow-icon {
+            color: var(--accent-color);
+        }
+
+        .nested-file-title {
+            font-size: 13px;
+            font-weight: 500;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            width: 100%;
+        }
+
+        .nested-file-right {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+
+        .nested-file-time {
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+
+        /* Inline Rename Input */
+        .rename-input {
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--accent-color);
+            color: #fff;
+            font-size: 13px;
+            padding: 2px 6px;
+            border-radius: 4px;
+            width: 100%;
+            outline: none;
+            display: none;
+        }
+
+        /* Action Buttons */
+        .edit-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+            padding: 4px;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: all 0.2s ease;
+        }
+
+        .nested-file-item:hover .edit-btn {
+            opacity: 1;
+        }
+
+        .edit-btn:hover {
+            color: var(--text-active);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .edit-btn svg {
+            width: 13px;
+            height: 13px;
+        }
+
+        /* New Folder Inline Form */
+        .new-folder-form {
+            background-color: rgba(255, 255, 255, 0.01);
+            border: 1px dashed var(--border-color);
+            border-radius: 8px;
+            padding: 10px;
+            margin: 6px 12px;
+            display: none;
+        }
+
+        .new-folder-form input {
+            width: 100%;
+            background: rgba(0, 0, 0, 0.2);
+            border: 1px solid var(--border-color);
+            color: #fff;
+            padding: 6px 8px;
+            border-radius: 6px;
+            font-size: 12.5px;
+            outline: none;
+        }
+
+        .new-folder-form input:focus {
+            border-color: var(--accent-color);
+        }
+
+        .new-folder-form-btns {
+            display: flex;
+            justify-content: flex-end;
+            gap: 6px;
+            margin-top: 8px;
+        }
+
+        .new-folder-form-btns button {
+            padding: 4px 10px;
+            font-size: 11px;
+            font-weight: 500;
+            border-radius: 4px;
+            cursor: pointer;
+            border: 1px solid transparent;
+        }
+
+        .new-folder-form-btns button.btn-ok {
+            background-color: var(--accent-color);
+            color: #fff;
+        }
+
+        .new-folder-form-btns button.btn-cancel {
+            background: transparent;
+            border-color: var(--border-color);
+            color: var(--text-normal);
+        }
+
+        /* Floating Context Menu */
+        .context-menu {
+            display: none;
+            position: absolute;
+            background-color: #0f172a;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            box-shadow: 0 10px 25px -5px rgba(0,0,0,0.5);
+            z-index: 9999;
+            padding: 6px 0;
+            min-width: 180px;
+        }
+
+        .context-menu-item {
+            padding: 8px 14px;
+            font-size: 12.5px;
+            color: var(--text-normal);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.15s ease;
+        }
+
+        .context-menu-item:hover {
+            background-color: rgba(255, 255, 255, 0.03);
+            color: var(--text-active);
+        }
+
+        .context-menu-divider {
+            height: 1px;
+            background-color: var(--border-color);
+            margin: 4px 0;
+        }
+
+        .context-menu-header {
+            padding: 4px 14px;
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--text-muted);
+            text-transform: uppercase;
+        }
+
+        /* Editor Area */
+        .editor-container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            background-color: var(--bg-editor);
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* Active File Header Bar */
+        .editor-header {
+            height: 55px;
+            background-color: var(--bg-sidebar);
+            border-bottom: 1px solid var(--border-color);
+            padding: 0 20px;
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            flex-shrink: 0;
+        }
+
+        .header-content-left {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .active-file-info {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-family: 'Outfit', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-active);
+        }
+
+        .active-file-info span.dot-indicator {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            background-color: var(--accent-color);
+            border-radius: 50%;
+            box-shadow: 0 0 8px var(--accent-color);
+        }
+
+        /* Toggle Sidebar Button */
+        .toggle-sidebar-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+        }
+
+        .toggle-sidebar-btn:hover {
+            color: var(--text-active);
+            background-color: rgba(255, 255, 255, 0.05);
+        }
+
+        .toggle-sidebar-btn svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        /* Viewport Container */
+        .editor-viewport {
+            flex: 1;
+            position: relative;
+            background-color: #0b0f19;
+        }
+
+        .editor-frame {
+            width: 100%;
+            height: 100%;
+            border: none;
+            display: none;
+        }
+
+        .editor-frame.active {
+            display: block;
+        }
+
+        /* Welcome Page */
+        .welcome-screen {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background-color: var(--bg-editor);
+            color: var(--text-muted);
+            text-align: center;
+            padding: 24px;
+        }
+
+        .welcome-logo {
+            font-family: 'Outfit', sans-serif;
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: rgba(255, 255, 255, 0.05);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .welcome-logo svg {
+            width: 48px;
+            height: 48px;
+            color: rgba(255, 255, 255, 0.05);
+        }
+
+        .welcome-screen h2 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: #475569;
+            margin-bottom: 8px;
+        }
+
+        .welcome-screen p {
+            font-size: 13px;
+        }
+    
+
+
