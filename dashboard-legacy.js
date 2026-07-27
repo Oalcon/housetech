@@ -43,6 +43,7 @@
 
         // Render Tree in Sidebar
         function renderSidebarTree() {
+            const mode = window.currentSidebarMode || 'reports';
             const container = document.getElementById('sidebar-tree-container');
             container.innerHTML = '';
 
@@ -56,13 +57,16 @@
                 // Folder row HTML
                 const folderRow = document.createElement('div');
                 folderRow.className = `folder-row ${isCollapsed ? 'collapsed' : ''}`;
-                folderRow.onclick = () => toggleFolderCollapse(folderId);
+                
+                if (mode === 'reports') {
+                    folderRow.onclick = () => toggleFolderCollapse(folderId);
+                }
 
                 folderRow.innerHTML = `
                     <div class="folder-info">
                         <!-- Arrow indicator -->
-                        <i class="ph ph-caret-down arrow" style="transition: transform 0.2s ease; ${isCollapsed ? 'transform: rotate(-90deg);' : ''}"></i>
-                        <!-- Blue outline folder icon --><i class="ph ph-folder folder-icon"></i>
+                        <i class="ph ph-caret-down arrow" style="transition: transform 0.2s ease; ${mode === 'sessions' || isCollapsed ? 'transform: rotate(-90deg);' : ''}"></i>
+                        <!-- Icon --><i class="ph ${mode === 'sessions' ? 'ph-user' : 'ph-folder'} folder-icon"></i>
                         <span class="folder-name-text" id="foldername-${folderId}">${folderName}</span>
                     </div>
                     <div class="folder-actions" onclick="event.stopPropagation()">
@@ -80,6 +84,7 @@
                 `;
                 container.appendChild(folderRow);
 
+                if (mode === 'reports') {
                 // Files block
                 const contentsDiv = document.createElement('div');
                 contentsDiv.className = `folder-contents ${isCollapsed ? 'collapsed' : ''}`;
@@ -109,6 +114,7 @@
                 });
                 
                 container.appendChild(contentsDiv);
+                }
             });
 
             // 2. Render root files (outside folders)
@@ -491,20 +497,31 @@
             item.classList.add('active');
 
             const isReports = item.getAttribute('data-tooltip') && (item.getAttribute('data-tooltip').includes('Relat') || item.getAttribute('data-tooltip').includes('rios'));
+            const isFerramentas = item.getAttribute('data-tooltip') && item.getAttribute('data-tooltip').includes('Ferramentas');
             const isMarketplace = item.getAttribute('data-tooltip') && item.getAttribute('data-tooltip').includes('Marketplace');
-            
+            const isProjects = item.getAttribute('data-tooltip') && item.getAttribute('data-tooltip').includes('Projetos');
             const secondarySidebar = document.querySelector('.secondary-sidebar');
             const editorContainer = document.querySelector('.editor-container');
             const comingSoonContainer = document.getElementById('coming-soon-container');
             const marketplaceContainer = document.getElementById('marketplace-container');
             const editorHeader = document.querySelector('.editor-header');
             
-            if (isReports) {
-                if (secondarySidebar) secondarySidebar.classList.remove('collapsed');
+            if (isReports || isFerramentas) {
+                window.currentSidebarMode = isFerramentas ? 'sessions' : 'reports';
+                renderSidebarTree();
+                if (secondarySidebar) {
+                    secondarySidebar.classList.remove('collapsed');
+                    const sidebarTitle = secondarySidebar.querySelector('.sidebar-header h2');
+                    if (sidebarTitle) sidebarTitle.textContent = isFerramentas ? 'FERRAMENTAS' : 'RELATÓRIOS';
+                }
                 if (editorContainer) editorContainer.style.display = '';
                 if (editorHeader) editorHeader.style.display = '';
                 if (comingSoonContainer) comingSoonContainer.style.display = 'none';
                 if (marketplaceContainer) marketplaceContainer.style.display = 'none';
+                
+                if (isFerramentas) {
+                    openFile('dashboard_ninja');
+                }
             } else if (isMarketplace) {
                 if (secondarySidebar) secondarySidebar.classList.add('collapsed');
                 if (editorContainer) editorContainer.style.display = 'none';
