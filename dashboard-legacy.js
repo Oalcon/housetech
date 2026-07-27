@@ -23,23 +23,11 @@
             { id: "mcc_cadore", name: "Dashboard Google Ads MCC", folderId: "folder-cadore", time: "now" }
         ];
 
-        // Force load from code directly, ignoring localStorage
-        let folders = defaultFolders;
-        let files = defaultFiles;
+        // Load from localStorage or use defaults
+        let folders = JSON.parse(localStorage.getItem('dashboard_folders')) || defaultFolders;
+        let files = JSON.parse(localStorage.getItem('dashboard_files')) || defaultFiles;
 
-        // Synchronize default folders if new ones are added to source code
-        defaultFolders.forEach(df => {
-            if(!folders.some(f => f.id === df.id)) {
-                folders.push(df);
-            }
-        });
-
-        // Synchronize default files if new ones are added to source code
-        defaultFiles.forEach(df => {
-            if(!files.some(f => f.id === df.id)) {
-                files.push(df);
-            }
-        });
+        // Removed automatic synchronization of default folders/files to allow permanent deletion.
 
         // Render Tree in Sidebar
         function renderSidebarTree() {
