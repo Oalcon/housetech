@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NINJA PRO HUB — Painel Central de Ferramentas</title>
+  <meta name="description" content="Acesse e filtre instantaneamente todas as 41 ferramentas do seu arsenal ninja de marketing digital, SEO, design e IA.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    /* ===== RESET & MODERN BASE ===== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg-dark:      #030712;
+      --bg-surface:   #0b0f19;
+      --bg-surface-2: #131b2e;
+      --accent:       #3b82f6;
+      --accent-glow:  rgba(59,130,246,0.15);
+      --accent-light: #60a5fa;
+      --text-primary: #f8fafc;
+      --text-muted:   #94a3b8;
+      --border:       rgba(255,255,255,0.06);
+      --border-hover: rgba(59,130,246,0.4);
+      --transition:   all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg-dark);
+      color: var(--text-primary);
+      min-height: 100vh;
+      overflow-y: scroll;
+      line-height: 1.5;
+    }
+
+    /* ===== BACKGROUND BLOBS ===== */
+    .bg-blobs {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(140px);
+      opacity: 0.12;
+    }
+    .blob-1 { width: 500px; height: 500px; background: #3b82f6; top: -100px; left: -100px; }
+    .blob-2 { width: 600px; height: 600px; background: #8b5cf6; bottom: -200px; right: -200px; }
+    .blob-3 { width: 400px; height: 400px; background: #ec4899; top: 40%; left: 50%; }
+
+    /* ===== CONTAINER ===== */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 48px 24px 96px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ===== HEADER ===== */
+    header {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+    .header-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(59,130,246,0.1);
+      border: 1px solid rgba(59,130,246,0.3);
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-light);
+      margin-bottom: 16px;
+    }
+    .badge-pulse {
+      width: 8px; height: 8px;
+      background: var(--accent-light);
+      border-radius: 50%;
+      box-shadow: 0 0 8px var(--accent-light);
+      animation: pulse 2s infinite;
+    }
+    h1 {
+      font-family: 'Outfit', sans-serif;
+      font-size: clamp(2.5rem, 5vw, 3.8rem);
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      margin-bottom: 12px;
+    }
+    h1 span {
+      background: linear-gradient(135deg, #60a5fa 0%, #3b82f6 50%, #8b5cf6 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .tagline {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    /* ===== SEARCH & FILTER PANEL ===== */
+    .search-panel {
+      background: rgba(11, 15, 25, 0.6);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 32px;
+      margin-bottom: 48px;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+    }
+
+    .search-wrapper {
+      position: relative;
+      margin-bottom: 24px;
+    }
+    .search-input {
+      width: 100%;
+      padding: 18px 24px 18px 56px;
+      background: rgba(3, 7, 18, 0.6);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      font-family: inherit;
+      font-size: 1.05rem;
+      color: var(--text-primary);
+      transition: var(--transition);
+    }
+    .search-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 20px rgba(59,130,246,0.25);
+    }
+    .search-icon {
+      position: absolute;
+      left: 20px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 1.3rem;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    /* ===== FILTER PILLS ===== */
+    .filter-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+    .pills-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .pill {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      padding: 8px 18px;
+      border-radius: 12px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: var(--transition);
+      user-select: none;
+    }
+    .pill:hover {
+      border-color: rgba(255, 255, 255, 0.15);
+      color: var(--text-primary);
+    }
+    .pill.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(59,130,246,0.3);
+    }
+
+    /* ===== SEARCH RESULTS COUNT ===== */
+    .results-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 28px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+    .results-count strong {
+      color: var(--accent-light);
+    }
+
+    /* ===== TOOLS GRID ===== */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 24px;
+    }
+
+    /* ===== CARD ===== */
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(59,130,246,0.05), transparent);
+      opacity: 0;
+      transition: var(--transition);
+      pointer-events: none;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+      border-color: var(--border-hover);
+      box-shadow: 0 12px 30px rgba(59,130,246,0.08);
+    }
+    .card:hover::before {
+      opacity: 1;
+    }
+
+    .card-icon {
+      font-size: 2.2rem;
+      margin-bottom: 16px;
+    }
+    .card-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--text-primary);
+    }
+    .card-desc {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+      margin-bottom: 20px;
+      flex: 1;
+    }
+
+    .card-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 24px;
+    }
+    .tag {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-muted);
+      border: 1px solid rgba(255, 255, 255, 0.02);
+      transition: var(--transition);
+    }
+    .card:hover .tag {
+      border-color: rgba(59,130,246,0.15);
+      color: var(--accent-light);
+    }
+
+    .card-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--accent-light);
+      text-decoration: none;
+      margin-top: auto;
+      transition: var(--transition);
+    }
+    .card-link svg {
+      width: 16px; height: 16px;
+      fill: currentColor;
+      transition: transform 0.25s ease;
+    }
+    .card:hover .card-link {
+      color: #fff;
+    }
+    .card:hover .card-link svg {
+      transform: translateX(4px);
+    }
+
+    /* ===== EMPTY STATE ===== */
+    .empty-state {
+      text-align: center;
+      padding: 80px 24px;
+      background: rgba(11, 15, 25, 0.4);
+      border: 1px dashed var(--border);
+      border-radius: 20px;
+      display: none;
+    }
+    .empty-state-icon {
+      font-size: 3rem;
+      margin-bottom: 16px;
+      opacity: 0.5;
+    }
+    .empty-state-title {
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    .empty-state-desc {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    /* ===== ANIMATIONS ===== */
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(1.3); }
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 768px) {
+      .container { padding: 32px 16px 64px; }
+      .search-panel { padding: 20px; }
+      .grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="bg-blobs">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+
+  <div class="container">
+    <!-- ===== HEADER ===== -->
+    <header>
+      <div class="header-badge">
+        <span class="badge-pulse"></span>
+        41 Ferramentas Ativas
+      </div>
+      <h1>NINJA PRO <span>DASHBOARD</span></h1>
+      <p class="tagline">O seu painel central de controle. Busque funções ou clique nas categorias abaixo para filtrar e acessar suas ferramentas de espionagem, design e IA.</p>
+    </header>
+
+    <!-- ===== SEARCH & FILTERS ===== -->
+    <div class="search-panel">
+      <div class="search-wrapper">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" class="search-input" placeholder="Digite uma função ou nome da ferramenta... (ex: espiao de anuncio, SEO, clonagem de voz, minea)">
+      </div>
+
+      <div class="filter-label">Filtrar por Funções</div>
+      <div class="pills-container" id="pillsContainer">
+        <div class="pill active" data-filter="all">Todas</div>
+        <div class="pill" data-filter="espiao">Espião de Anúncios / Mineração</div>
+        <div class="pill" data-filter="video">Vídeo & IA Criativa</div>
+        <div class="pill" data-filter="voz">Áudio & Voz / Clonagem</div>
+        <div class="pill" data-filter="design">Design & Imagens IA</div>
+        <div class="pill" data-filter="seo">SEO & Tráfego Web</div>
+        <div class="pill" data-filter="templates">Assets & WordPress GPL</div>
+        <div class="pill" data-filter="ai-general">Chatbot & Modelos Gerais</div>
+        <div class="pill" data-filter="outros">Educação, Social & Afiliados</div>
+      </div>
+    </div>
+
+    <!-- ===== RESULTS META ===== -->
+    <div class="results-meta">
+      <div class="results-count" id="resultsCount">Mostrando <strong>41</strong> de 41 ferramentas</div>
+      <button class="pill" style="padding: 4px 12px; font-size: 0.75rem;" id="clearBtn">Limpar Filtros</button>
+    </div>
+
+    <!-- ===== TOOLS GRID ===== */ -->
+    <div class="grid" id="toolsGrid"></div>
+
+    <!-- ===== EMPTY STATE ===== -->
+    <div class="empty-state" id="emptyState">
+      <div class="empty-state-icon">🛸</div>
+      <div class="empty-state-title">Nenhuma ferramenta encontrada</div>
+      <div class="empty-state-desc">Tente ajustar seus termos de pesquisa ou selecione outra categoria.</div>
+    </div>
+  </div>
+
+  <script>
+    // ===== TOOLS DATA =====
+    const tools = [
+      {
+        name: "AdHeart",
+        file: "adheart-hub.html",
+        icon: "💓",
+        category: "espiao",
+        desc: "Excelente espião de anúncios focado no ecossistema do Facebook, Instagram e aplicativos móveis.",
+        tags: ["Espião de Anúncios", "Facebook Ads", "Mobile Apps"],
+        searchIndex: "espiao de anuncio facebook instagram adheart ad heart"
+      },
+      {
+        name: "Adminer",
+        file: "adminer-hub.html",
+        icon: "👑",
+        category: "espiao",
+        desc: "Minerador de produtos e espionagem de anúncios de alta precisão para dropshipping.",
+        tags: ["Espião de Anúncios", "Dropshipping", "Mineração"],
+        searchIndex: "espiao de anuncio dropshipping adminer minerador de produto"
+      },
+      {
+        name: "Adsparo",
+        file: "adsparo.html",
+        icon: "🎯",
+        category: "espiao",
+        desc: "Rastreador de bibliotecas de anúncios e monitoramento de concorrentes para e-commerce.",
+        tags: ["Espião", "Dropshipping", "Ad Library"],
+        searchIndex: "espiao de anuncio dropshipping adsparo adsparo"
+      },
+      {
+        name: "AdVault",
+        file: "advault-hub.html",
+        icon: "💎",
+        category: "espiao",
+        desc: "A ferramenta de espionagem ideal para Native Ads e descoberta de funis de e-commerce.",
+        tags: ["Espião", "Native Ads", "Dropshipping"],
+        searchIndex: "espiao de anuncio dropshipping native ads advault"
+      },
+      {
+        name: "Anstrex",
+        file: "anstrex.html",
+        icon: "🕷️",
+        category: "espiao",
+        desc: "Plataforma avançada de ad intelligence para Native Ads e anúncios Push.",
+        tags: ["Espião", "Native Ads", "Push Ads"],
+        searchIndex: "espiao de anuncio dropshipping native push ads anstrex"
+      },
+      {
+        name: "Audio AI",
+        file: "audio-ai.html",
+        icon: "🔊",
+        category: "voz",
+        desc: "Conversão de texto em áudio e locuções com alta fidelidade e clonagem de voz.",
+        tags: ["Texto para Fala", "Locução IA", "Clonagem de Voz"],
+        searchIndex: "audio ai voz inteligência artificial clonagem text to speech"
+      },
+      {
+        name: "BigSpy",
+        file: "bigspy-hub.html",
+        icon: "🕵️",
+        category: "espiao",
+        desc: "Espião de publicidade multiplataforma cobrindo Facebook, AdMob, Twitter, Pinterest e mais.",
+        tags: ["Espião", "Multiplataforma", "Marketing"],
+        searchIndex: "espiao de anuncio facebook admob twitter bigspy big spy"
+      },
+      {
+        name: "Captions",
+        file: "captions.html",
+        icon: "💬",
+        category: "video",
+        desc: "Estúdio de edição de vídeo focado em legendas dinâmicas animadas de alta retenção.",
+        tags: ["Legendas IA", "Corte Inteligente", "Edição de Vídeo"],
+        searchIndex: "legendas de video captions captions.ai edicao corte inteligente"
+      },
+      {
+        name: "Colossyan",
+        file: "colossyan.html",
+        icon: "🕴️",
+        category: "video",
+        desc: "Criação de vídeos corporativos com avatares humanos realistas em dezenas de idiomas.",
+        tags: ["Avatares IA", "Vídeos Corporativos", "E-learning"],
+        searchIndex: "video avatares atores colossyan"
+      },
+      {
+        name: "ComboSpy",
+        file: "combospy.html",
+        icon: "💼",
+        category: "espiao",
+        desc: "Solução que centraliza múltiplos acessos de ferramentas de espionagem dropshipping.",
+        tags: ["Rateio", "Dropshipping", "Spy Tools Bundle"],
+        searchIndex: "combospy combospy rateio de ferramenta espiao"
+      },
+      {
+        name: "Domo AI",
+        file: "domo-ai.html",
+        icon: "🌀",
+        category: "video",
+        desc: "Estilização de vídeo para vídeo por IA, aplicando filtros como anime e ilustração 3D.",
+        tags: ["Estilo de Vídeo", "Video-to-Video", "Anime Filter"],
+        searchIndex: "video style domo ai domoai"
+      },
+      {
+        name: "DreamFace",
+        file: "dreamface.html",
+        icon: "✨",
+        category: "voz",
+        desc: "Animação de retratos estáticos para fazê-los falar ou cantar com sincronia labial.",
+        tags: ["Foto Falante", "Lip-Sync", "Mobile App"],
+        searchIndex: "foto falante singing photo lip-sync dreamface dream face"
+      },
+      {
+        name: "Dzine AI",
+        file: "dzine-hub.html",
+        icon: "🎨",
+        category: "design",
+        desc: "Workspace de design gráfico profissional auxiliado por preenchimento generativo.",
+        tags: ["Design Gráfico", "Generative Fill", "Layers Editing"],
+        searchIndex: "design grafico dzine ai stylar preenchimento generativo"
+      },
+      {
+        name: "Envato Elements",
+        file: "envato.html",
+        icon: "🌿",
+        category: "templates",
+        desc: "downloads ilimitados de temas WordPress, banco de vídeos, faixas sonoras e mockups.",
+        tags: ["Downloads Ilimitados", "WordPress", "Banco de Ativos"],
+        searchIndex: "envato elements wordpress templates video mockup"
+      },
+      {
+        name: "Filttriqy",
+        file: "filtrify.html",
+        icon: "🛡️",
+        category: "outros",
+        desc: "Central do afiliado profissional no Google Ads, com clonagem de páginas e anti-clique fraudulento.",
+        tags: ["Afiliados", "Presell", "Google Ads Security"],
+        searchIndex: "filtrify filttriqy afiliado google ads presell"
+      },
+      {
+        name: "FineVoice",
+        file: "finevoice.html",
+        icon: "🎤",
+        category: "voz",
+        desc: "Estúdio de voz com modulador em tempo real, Text-to-Speech e gravação multipista.",
+        tags: ["Modulador de Voz", "Text-to-Speech", "Clone de Voz"],
+        searchIndex: "finevoice voice changer tts gravacao"
+      },
+      {
+        name: "Freepik AI",
+        file: "freepik.html",
+        icon: "📷",
+        category: "design",
+        desc: "Banco de ativos acoplado a modelos de IA líderes para geração de imagem, expand e retoques.",
+        tags: ["Banco de Imagens", "Flux / Runway", "Outpaint"],
+        searchIndex: "freepik ai imagem upscale mockup generator"
+      },
+      {
+        name: "Ideogram",
+        file: "ideogram.html",
+        icon: "🅰️",
+        category: "design",
+        desc: "A inteligência artificial de imagens mais precisa em renderizar textos e tipografia de marcas.",
+        tags: ["Tipografia", "Logotipos", "Text-to-Image"],
+        searchIndex: "ideogram ideogram.ai logotipos slogans texto na imagem"
+      },
+      {
+        name: "Kalodata Hub",
+        file: "kalodata-hub.html",
+        icon: "📈",
+        category: "espiao",
+        desc: "A maior ferramenta de análise competitiva e mineração de vendas para o TikTok Shop.",
+        tags: ["TikTok Shop", "Espião", "Live Commerce"],
+        searchIndex: "kalodata kalodara tiktok shop espiao vendas live commerce"
+      },
+      {
+        name: "Luma Dream Machine",
+        file: "luma-hub.html",
+        icon: "🎬",
+        category: "video",
+        desc: "Gere vídeos de alta consistência cinematográfica com movimentos reais de câmera por IA.",
+        tags: ["Text-to-Video", "Cinemática", "Ray Model"],
+        searchIndex: "luma dream machine luma hub video ray model"
+      },
+      {
+        name: "Mage.Space",
+        file: "mage-ai.html",
+        icon: "🔮",
+        category: "design",
+        desc: "Estúdio generativo de imagens com múltiplos modelos como Stable Diffusion no navegador.",
+        tags: ["Geração de Imagens", "GIFs", "Prompt Control"],
+        searchIndex: "mage space mage.ai stable diffusion imagens"
+      },
+      {
+        name: "MakeReels",
+        file: "makereels.html",
+        icon: "🚀",
+        category: "video",
+        desc: "Geração em lote de Reels, Shorts e TikToks com legendas virais focada em canais dark.",
+        tags: ["Canais Dark", "Reels Automáticos", "Vozes Neurais"],
+        searchIndex: "makereels reels tiktok shorts faceless canal dark"
+      },
+      {
+        name: "Minea Hub",
+        file: "minea-hub.html",
+        icon: "💎",
+        category: "espiao",
+        desc: "A principal ad spy tool multiplataforma de dropshipping de Facebook, TikTok e Pinterest.",
+        tags: ["Dropshipping Spy", "Shop Spy", "Facebook / TikTok"],
+        searchIndex: "minea minea.com espiao dropshipping shop spy"
+      },
+      {
+        name: "PackMaster",
+        file: "packmaster.html",
+        icon: "📦",
+        category: "templates",
+        desc: "Pacotes de templates e artes de design prontos para Canva, Photoshop e Elementor.",
+        tags: ["Templates Editáveis", "Redes Sociais", "Canva / Photoshop"],
+        searchIndex: "packmaster pack master design templates artes canva photoshop"
+      },
+      {
+        name: "Escola PM3",
+        file: "pm3.html",
+        icon: "🏫",
+        category: "outros",
+        desc: "A maior edtech nacional de treinamento em Product Management, Product Marketing e Growth.",
+        tags: ["Educação Tech", "Growth", "Product Management"],
+        searchIndex: "pm3 escola pm3 educacao marketing de produto"
+      },
+      {
+        name: "Qwen AI",
+        file: "qwen.html",
+        icon: "🤖",
+        category: "ai-general",
+        desc: "Modelos multimodais e de código aberto da Alibaba de altíssimo desempenho para textos e códigos.",
+        tags: ["Open-Source LLM", "Multimodal", "Deep Research"],
+        searchIndex: "qwen ai alibaba chat coder deep research"
+      },
+      {
+        name: "SEMrush",
+        file: "sem-rush.html",
+        icon: "🍊",
+        category: "seo",
+        desc: "O canivete suíço definitivo para SEO tático, auditorias de sites, backlinks e palavras-chave.",
+        tags: ["SEO", "PPC", "Palavras-Chave"],
+        searchIndex: "semrush sem rush seo auditoria site backlinks keywords"
+      },
+      {
+        name: "Similarweb",
+        file: "similarweb.html",
+        icon: "📊",
+        category: "seo",
+        desc: "Inteligência de mercado competitiva com estimativas de tráfego, fontes de entrada e audiência.",
+        tags: ["Web Intelligence", "Tráfego Concorrente", "Market Share"],
+        searchIndex: "similarweb similar web analise de trafego concorrente"
+      },
+      {
+        name: "Skynet Chat",
+        file: "skynet-chat.html",
+        icon: "💀",
+        category: "ai-general",
+        desc: "Conversacional privado focado em privacidade, múltiplos modelos e respostas menos filtradas.",
+        tags: ["IA Privada", "Sem Filtros", "Skynet"],
+        searchIndex: "skynet chat terminator ia privada sem filtros"
+      },
+      {
+        name: "Sonauto AI",
+        file: "sonauto.html",
+        icon: "🎵",
+        category: "voz",
+        desc: "Criação de músicas com instrumental, letras e vocais cantados hiper-realistas por IA.",
+        tags: ["Música por IA", "Vocais de IA", "Música Livre"],
+        searchIndex: "sonauto musica audio trilha sonora"
+      },
+      {
+        name: "SpyHero",
+        file: "spyhero.html",
+        icon: "🛡️",
+        category: "espiao",
+        desc: "Espião de anúncios Facebook, YouTube e Native Ads para ofertas de afiliados gringos.",
+        tags: ["Espião", "Afiliados", "Landing Pages"],
+        searchIndex: "spyhero spy hero afiliado clickbank native ads"
+      },
+      {
+        name: "Studios Monkey",
+        file: "studiomonkey.html",
+        icon: "🐒",
+        category: "templates",
+        desc: "Pacotes de elementos e efeitos de transições para editores de vídeo em Premiere e After Effects.",
+        tags: ["Assets de Edição", "After Effects / Premiere", "Efeitos Sonoros"],
+        searchIndex: "studios monkey studiomonkey edicao de video templates sfx"
+      },
+      {
+        name: "Submagic Hub",
+        file: "submagic-hub.html",
+        icon: "🔮",
+        category: "video",
+        desc: "Legendas automáticas dinâmicas com emojis automáticos e efeitos sonoros sincronizados.",
+        tags: ["Legendas IA", "Emojis Automáticos", "Sound FX"],
+        searchIndex: "submagic submagic.co legendas de video emojis sfx"
+      },
+      {
+        name: "Syntx AI",
+        file: "syntx.html",
+        icon: "🛠️",
+        category: "ai-general",
+        desc: "Plataforma que agrega mais de 100 ferramentas de IA no mesmo dashboard para economizar assinaturas.",
+        tags: ["Agregador IA", "ChatGPT / Claude", "Automação"],
+        searchIndex: "syntx syntx.ai ferramentas de ia centralizadas"
+      },
+      {
+        name: "Talking Photos",
+        file: "talking-photos.html",
+        icon: "👤",
+        category: "voz",
+        desc: "Animação de fotos estáticas com sincronia labial para criação rápida de apresentações de marketing.",
+        tags: ["Foto Falante", "Lip-Sync", "Vidnoz / ElevenLabs"],
+        searchIndex: "talking photos foto falante vidnoz elevenlabs lip sync"
+      },
+      {
+        name: "TurboScribe Hub",
+        file: "turboscribe-hub.html",
+        icon: "⚡",
+        category: "voz",
+        desc: "Transcrição hyper-precisa de áudio e vídeo em mais de 98 idiomas com speaker ID.",
+        tags: ["Transcrição IA", "Speaker ID", "SRT Subtitles"],
+        searchIndex: "turboscribe transcricao audio em texto srt"
+      },
+      {
+        name: "Ubersuggest",
+        file: "ubersuggest.html",
+        icon: "🔍",
+        category: "seo",
+        desc: "Ferramenta de SEO acessível de Neil Patel para palavras-chave, auditoria técnica e backlinks.",
+        tags: ["SEO", "Neil Patel", "Palavras-Chave"],
+        searchIndex: "ubersuggest neil patel seo keywords backlinks"
+      },
+      {
+        name: "ViralFindr Hub",
+        file: "viralfindr-hub.html",
+        icon: "📈",
+        category: "outros",
+        desc: "Rastreador de posts e Reels virais com alto engajamento de concorrentes no Instagram.",
+        tags: ["Instagram Spy", "Tendências", "Engagement Tracker"],
+        searchIndex: "viralfindr viralfinder instagram reels post viral"
+      },
+      {
+        name: "Voice Clone",
+        file: "voice-clone.html",
+        icon: "🗣️",
+        category: "voz",
+        desc: "Tecnologia generativa de clonagem vocal de alta fidelidade para narração digital.",
+        tags: ["Clonagem de Voz", "Locução IA", "Speech Synthesis"],
+        searchIndex: "voice clone clonagem de voz elevenlabs fish audio descript"
+      },
+      {
+        name: "WinningHunter Hub",
+        file: "winninghunter-hub.html",
+        icon: "🏹",
+        category: "espiao",
+        desc: "Rastreador de vendas reais Shopify de lojas concorrentes e espião ilimitado dropshipping.",
+        tags: ["Shopify Tracker", "Espião Dropshipping", "Ad Spend Filter"],
+        searchIndex: "winninghunter winning hunter dropshipping shopify tracker sales"
+      },
+      {
+        name: "WorldPressIT",
+        file: "worldpressit.html",
+        icon: "🌐",
+        category: "templates",
+        desc: "Marketplace GPL de temas e plugins WordPress premium para testes de design de e-commerce.",
+        tags: ["GPL Plugins", "Temas WordPress", "Elementor Pro"],
+        searchIndex: "worldpressit gpl wordpress plugins temas premium"
+      }
+    ];
+
+    // ===== RENDER CARDS =====
+    const toolsGrid = document.getElementById('toolsGrid');
+    const searchInput = document.getElementById('searchInput');
+    const pillsContainer = document.getElementById('pillsContainer');
+    const resultsCount = document.getElementById('resultsCount');
+    const emptyState = document.getElementById('emptyState');
+    const clearBtn = document.getElementById('clearBtn');
+
+    let currentFilter = "all";
+
+    function renderTools(filteredList) {
+      toolsGrid.innerHTML = "";
+      if (filteredList.length === 0) {
+        emptyState.style.display = "block";
+        resultsCount.innerHTML = "Mostrando <strong>0</strong> de " + tools.length + " ferramentas";
+        return;
+      }
+      emptyState.style.display = "none";
+      resultsCount.innerHTML = "Mostrando <strong>" + filteredList.length + "</strong> de " + tools.length + " ferramentas";
+
+      filteredList.forEach(t => {
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.onclick = () => window.location.href = t.file;
+
+        const tagElements = t.tags.map(tag => `<span class="tag">${tag}</span>`).join('');
+
+        card.innerHTML = `
+          <div class="card-icon">${t.icon}</div>
+          <div class="card-title">${t.name}</div>
+          <div class="card-desc">${t.desc}</div>
+          <div class="card-tags">${tagElements}</div>
+          <a href="${t.file}" class="card-link">
+            Acessar Ferramenta
+            <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        `;
+        toolsGrid.appendChild(card);
+      });
+    }
+
+    // ===== FILTER AND SEARCH LOGIC =====
+    function filterTools() {
+      const query = searchInput.value.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+      
+      const filtered = tools.filter(t => {
+        // Category check
+        const matchesCategory = currentFilter === "all" || t.category === currentFilter;
+        
+        // Search query check
+        const matchesQuery = !query || 
+                             t.name.toLowerCase().includes(query) || 
+                             t.desc.toLowerCase().includes(query) || 
+                             t.searchIndex.toLowerCase().includes(query) || 
+                             t.tags.some(tag => tag.toLowerCase().includes(query));
+
+        return matchesCategory && matchesQuery;
+      });
+
+      renderTools(filtered);
+    }
+
+    // ===== LISTENERS =====
+    searchInput.addEventListener('input', filterTools);
+
+    pillsContainer.addEventListener('click', (e) => {
+      const pill = e.target.closest('.pill');
+      if (!pill) return;
+
+      document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+      pill.classList.add('active');
+
+      currentFilter = pill.dataset.filter;
+      filterTools();
+    });
+
+    clearBtn.addEventListener('click', () => {
+      searchInput.value = "";
+      currentFilter = "all";
+      document.querySelectorAll('.pill').forEach(p => {
+        p.classList.remove('active');
+        if (p.dataset.filter === "all") p.classList.add('active');
+      });
+      filterTools();
+    });
+
+    // ===== INITIAL RENDER =====
+    renderTools(tools);
+  </script>
+</body>
+</html>

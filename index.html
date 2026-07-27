@@ -59,9 +59,7 @@
         <!-- Secondary Sidebar -->
         <aside class="secondary-sidebar">
             <div class="sidebar-top">
-                <button class="btn-primary" onclick="showNewFolderForm(event)">
-                    <i class="ph ph-plus"></i> Novo Relatório
-                </button>
+                
                 
                 <div class="sidebar-header">
                     <h2>RELATÓRIOS</h2>
@@ -69,12 +67,6 @@
                         <i class="ph ph-faders"></i>
                         <i class="ph ph-sidebar-simple" onclick="toggleSidebar()" style="cursor: pointer;"></i>
                     </div>
-                </div>
-
-                <div class="tabs">
-                    <div class="tab active">Recentes</div>
-                    <div class="tab">Favoritas</div>
-                    <div class="tab">Arquivadas</div>
                 </div>
             </div>
 
@@ -119,6 +111,42 @@
                         <p style="color: #999;">Clique em qualquer item na barra lateral esquerda para visualizar o relatório.</p>
                     </div>
 
+                    <!-- Chat Session Screen -->
+                    <div class="chat-session-screen" id="chat-session-screen" style="display: none; height: 100%; width: 100%; flex-direction: column; align-items: center; justify-content: center; background: transparent; padding: 20px;">
+                        <div style="margin-bottom: 24px; display: flex; justify-content: center;">
+                            <i class="ph ph-atom" style="font-size: 32px; color: #d1b280;"></i>
+                        </div>
+                        <h2 style="color: #fff; font-size: 28px; font-weight: 500; margin-bottom: 40px; text-align: center;">Que trabalho vamos colocar em movimento?</h2>
+                        
+                        <div style="width: 100%; max-width: 760px; background: #0c1218; border: 1px solid rgba(255, 255, 255, 0.05); border-radius: 16px; padding: 16px; display: flex; flex-direction: column; box-shadow: 0 4px 20px rgba(0,0,0,0.2);">
+                            <textarea placeholder="Peça ou pergunte qualquer coisa para o G4 OS" style="width: 100%; height: 60px; background: transparent; border: none; color: #fff; font-size: 15px; resize: none; outline: none; margin-bottom: 12px; font-family: inherit;"></textarea>
+                            
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+                                <div style="display: flex; gap: 12px; color: #9ca3af;">
+                                    <div style="padding: 6px 8px; border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 12px; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: background 0.2s;"><i class="ph ph-paperclip" style="font-size: 18px;"></i></div>
+                                    <div style="padding: 6px 8px; border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 12px; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: background 0.2s;"><i class="ph ph-folder" style="font-size: 18px;"></i></div>
+                                </div>
+                                <div style="display: flex; gap: 12px; align-items: center; color: #9ca3af;">
+                                    <i class="ph ph-magic-wand" style="font-size: 18px; cursor: pointer; color: #d76c5b;"></i>
+                                    <i class="ph ph-caret-down" style="font-size: 16px; cursor: pointer;"></i>
+                                    <i class="ph ph-target" style="font-size: 18px; cursor: pointer;"></i>
+                                    <i class="ph ph-microphone" style="font-size: 18px; cursor: pointer;"></i>
+                                    <div style="width: 32px; height: 32px; background: #cbd5e1; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; margin-left: 4px;">
+                                        <i class="ph ph-arrow-up" style="color: #000; font-weight: bold; font-size: 16px;"></i>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div style="border-top: 1px solid rgba(255, 255, 255, 0.05); padding-top: 12px; display: flex; justify-content: space-between; align-items: center; color: #9ca3af; font-size: 13px;">
+                                <div style="display: flex; align-items: center; gap: 8px;">
+                                    <i class="ph ph-tree-structure" style="font-size: 16px;"></i>
+                                    <span>Nenhuma ferramenta conectada</span>
+                                </div>
+                                <i class="ph ph-faders" style="font-size: 16px; cursor: pointer;"></i>
+                            </div>
+                        </div>
+                    </div>
+
                     <!-- Viewports -->
                     <iframe id="iframe-endividamento" class="editor-frame"></iframe>
                     <iframe id="iframe-serasa" class="editor-frame"></iframe>
@@ -145,6 +173,11 @@
             <!-- Marketplace Container -->
             <div class="marketplace-container" id="marketplace-container" style="display: none; width: 100%; height: 100%;">
                 <iframe src="marketplace.html" style="width: 100%; height: 100%; border: none;"></iframe>
+            </div>
+
+            <!-- Projects Container -->
+            <div class="projects-container" id="projects-container" style="display: none; width: 100%; height: 100%;">
+                <iframe src="projects.html" style="width: 100%; height: 100%; border: none;"></iframe>
             </div>
             <!-- Floating Dynamic Context Menu -->
             <div class="context-menu" id="context-menu">
@@ -9495,7 +9528,7 @@
     const tools = [
       {
         name: "AdHeart",
-        file: "file:///C:/Users/dudua/Desktop/ferramentas%20ninja%20pro/adheart-hub.html",
+        file: "ferramentas-ninja-pro/adheart-hub.html",
         icon: "💓",
         category: "espiao",
         desc: "Excelente espião de anúncios focado no ecossistema do Facebook, Instagram e aplicativos móveis.",
@@ -9504,7 +9537,7 @@
       },
       {
         name: "Adminer",
-        file: "file:///C:/Users/dudua/Desktop/ferramentas%20ninja%20pro/adminer-hub.html",
+        file: "ferramentas-ninja-pro/adminer-hub.html",
         icon: "👑",
         category: "espiao",
         desc: "Minerador de produtos e espionagem de anúncios de alta precisão para dropshipping.",
@@ -9513,7 +9546,7 @@
       },
       {
         name: "Adsparo",
-        file: "file:///C:/Users/dudua/Desktop/ferramentas%20ninja%20pro/adsparo.html",
+        file: "ferramentas-ninja-pro/adsparo.html",
         icon: "🎯",
         category: "espiao",
         desc: "Rastreador de bibliotecas de anúncios e monitoramento de concorrentes para e-commerce.",
@@ -9522,7 +9555,7 @@
       },
       {
         name: "AdVault",
-        file: "file:///C:/Users/dudua/Desktop/ferramentas%20ninja%20pro/advault-hub.html",
+        file: "ferramentas-ninja-pro/advault-hub.html",
         icon: "💎",
         category: "espiao",
         desc: "A ferramenta de espionagem ideal para Native Ads e descoberta de funis de e-commerce.",
@@ -9531,7 +9564,7 @@
       },
       {
         name: "Anstrex",
-        file: "file:///C:/Users/dudua/Desktop/ferramentas%20ninja%20pro/anstrex.html",
+        file: "ferramentas-ninja-pro/anstrex.html",
         icon: "🕷️",
         category: "espiao",
         desc: "Plataforma avançada de ad intelligence para Native Ads e anúncios Push.",
@@ -9540,7 +9573,7 @@
       },
       {
         name: "Audio AI",
-        file: "file:///C:/Users/dudua/Desktop/ferramentas%20ninja%20pro/audio-ai.html",
+        file: "ferramentas-ninja-pro/audio-ai.html",
         icon: "🔊",
         category: "voz",
         desc: "Conversão de texto em áudio e locuções com alta fidelidade e clonagem de voz.",
@@ -9549,7 +9582,7 @@
       },
       {
         name: "BigSpy",
-        file: "file:///C:/Users/dudua/Desktop/ferramentas%20ninja%20pro/bigspy-hub.html",
+        file: "ferramentas-ninja-pro/bigspy-hub.html",
         icon: "🕵️",
         category: "espiao",
         desc: "Espião de publicidade multiplataforma cobrindo Facebook, AdMob, Twitter, Pinterest e mais.",
@@ -9558,7 +9591,7 @@
       },
       {
         name: "Captions",
-        file: "file:///C:/Users/dudua/Desktop/ferramentas%20ninja%20pro/captions.html",
+        file: "ferramentas-ninja-pro/captions.html",
         icon: "💬",
         category: "video",
         desc: "Estúdio de edição de vídeo focado em legendas dinâmicas animadas de alta retenção.",
@@ -9567,7 +9600,7 @@
       },
       {
         name: "Colossyan",
-        file: "file:///C:/Users/dudua/Desktop/ferramentas%20ninja%20pro/colossyan.html",
+        file: "ferramentas-ninja-pro/colossyan.html",
         icon: "🕴️",
         category: "video",
         desc: "Criação de vídeos corporativos com avatares humanos realistas em dezenas de idiomas.",
@@ -9576,7 +9609,7 @@
       },
       {
         name: "ComboSpy",
-        file: "file:///C:/Users/dudua/Desktop/ferramentas%20ninja%20pro/combospy.html",
+        file: "ferramentas-ninja-pro/combospy.html",
         icon: "💼",
         category: "espiao",
         desc: "Solução que centraliza múltiplos acessos de ferramentas de espionagem dropshipping.",
@@ -9585,7 +9618,7 @@
       },
       {
         name: "Domo AI",
-        file: "file:///C:/Users/dudua/Desktop/ferramentas%20ninja%20pro/domo-ai.html",
+        file: "ferramentas-ninja-pro/domo-ai.html",
         icon: "🌀",
         category: "video",
         desc: "Estilização de vídeo para vídeo por IA, aplicando filtros como anime e ilustração 3D.",
@@ -9594,7 +9627,7 @@
       },
       {
         name: "DreamFace",
-        file: "file:///C:/Users/dudua/Desktop/ferramentas%20ninja%20pro/dreamface.html",
+        file: "ferramentas-ninja-pro/dreamface.html",
         icon: "✨",
         category: "voz",
         desc: "Animação de retratos estáticos para fazê-los falar ou cantar com sincronia labial.",
@@ -9603,7 +9636,7 @@
       },
       {
         name: "Dzine AI",
-        file: "file:///C:/Users/dudua/Desktop/ferramentas%20ninja%20pro/dzine-hub.html",
+        file: "ferramentas-ninja-pro/dzine-hub.html",
         icon: "🎨",
         category: "design",
         desc: "Workspace de design gráfico profissional auxiliado por preenchimento generativo.",
@@ -9612,7 +9645,7 @@
       },
       {
         name: "Envato Elements",
-        file: "file:///C:/Users/dudua/Desktop/ferramentas%20ninja%20pro/envato.html",
+        file: "ferramentas-ninja-pro/envato.html",
         icon: "🌿",
         category: "templates",
         desc: "downloads ilimitados de temas WordPress, banco de vídeos, faixas sonoras e mockups.",
@@ -9621,7 +9654,7 @@
       },
       {
         name: "Filttriqy",
-        file: "file:///C:/Users/dudua/Desktop/ferramentas%20ninja%20pro/filtrify.html",
+        file: "ferramentas-ninja-pro/filtrify.html",
         icon: "🛡️",
         category: "outros",
         desc: "Central do afiliado profissional no Google Ads, com clonagem de páginas e anti-clique fraudulento.",
@@ -9630,7 +9663,7 @@
       },
       {
         name: "FineVoice",
-        file: "file:///C:/Users/dudua/Desktop/ferramentas%20ninja%20pro/finevoice.html",
+        file: "ferramentas-ninja-pro/finevoice.html",
         icon: "🎤",
         category: "voz",
         desc: "Estúdio de voz com modulador em tempo real, Text-to-Speech e gravação multipista.",
@@ -9639,7 +9672,7 @@
       },
       {
         name: "Freepik AI",
-        file: "file:///C:/Users/dudua/Desktop/ferramentas%20ninja%20pro/freepik.html",
+        file: "ferramentas-ninja-pro/freepik.html",
         icon: "📷",
         category: "design",
         desc: "Banco de ativos acoplado a modelos de IA líderes para geração de imagem, expand e retoques.",
@@ -9648,7 +9681,7 @@
       },
       {
         name: "Ideogram",
-        file: "file:///C:/Users/dudua/Desktop/ferramentas%20ninja%20pro/ideogram.html",
+        file: "ferramentas-ninja-pro/ideogram.html",
         icon: "🅰️",
         category: "design",
         desc: "A inteligência artificial de imagens mais precisa em renderizar textos e tipografia de marcas.",
@@ -9657,7 +9690,7 @@
       },
       {
         name: "Kalodata Hub",
-        file: "file:///C:/Users/dudua/Desktop/ferramentas%20ninja%20pro/kalodata-hub.html",
+        file: "ferramentas-ninja-pro/kalodata-hub.html",
         icon: "📈",
         category: "espiao",
         desc: "A maior ferramenta de análise competitiva e mineração de vendas para o TikTok Shop.",
@@ -9666,7 +9699,7 @@
       },
       {
         name: "Luma Dream Machine",
-        file: "file:///C:/Users/dudua/Desktop/ferramentas%20ninja%20pro/luma-hub.html",
+        file: "ferramentas-ninja-pro/luma-hub.html",
         icon: "🎬",
         category: "video",
         desc: "Gere vídeos de alta consistência cinematográfica com movimentos reais de câmera por IA.",
@@ -9675,7 +9708,7 @@
       },
       {
         name: "Mage.Space",
-        file: "file:///C:/Users/dudua/Desktop/ferramentas%20ninja%20pro/mage-ai.html",
+        file: "ferramentas-ninja-pro/mage-ai.html",
         icon: "🔮",
         category: "design",
         desc: "Estúdio generativo de imagens com múltiplos modelos como Stable Diffusion no navegador.",
@@ -9684,7 +9717,7 @@
       },
       {
         name: "MakeReels",
-        file: "file:///C:/Users/dudua/Desktop/ferramentas%20ninja%20pro/makereels.html",
+        file: "ferramentas-ninja-pro/makereels.html",
         icon: "🚀",
         category: "video",
         desc: "Geração em lote de Reels, Shorts e TikToks com legendas virais focada em canais dark.",
@@ -9693,7 +9726,7 @@
       },
       {
         name: "Minea Hub",
-        file: "file:///C:/Users/dudua/Desktop/ferramentas%20ninja%20pro/minea-hub.html",
+        file: "ferramentas-ninja-pro/minea-hub.html",
         icon: "💎",
         category: "espiao",
         desc: "A principal ad spy tool multiplataforma de dropshipping de Facebook, TikTok e Pinterest.",
@@ -9702,7 +9735,7 @@
       },
       {
         name: "PackMaster",
-        file: "file:///C:/Users/dudua/Desktop/ferramentas%20ninja%20pro/packmaster.html",
+        file: "ferramentas-ninja-pro/packmaster.html",
         icon: "📦",
         category: "templates",
         desc: "Pacotes de templates e artes de design prontos para Canva, Photoshop e Elementor.",
@@ -9711,7 +9744,7 @@
       },
       {
         name: "Escola PM3",
-        file: "file:///C:/Users/dudua/Desktop/ferramentas%20ninja%20pro/pm3.html",
+        file: "ferramentas-ninja-pro/pm3.html",
         icon: "🏫",
         category: "outros",
         desc: "A maior edtech nacional de treinamento em Product Management, Product Marketing e Growth.",
@@ -9720,7 +9753,7 @@
       },
       {
         name: "Qwen AI",
-        file: "file:///C:/Users/dudua/Desktop/ferramentas%20ninja%20pro/qwen.html",
+        file: "ferramentas-ninja-pro/qwen.html",
         icon: "🤖",
         category: "ai-general",
         desc: "Modelos multimodais e de código aberto da Alibaba de altíssimo desempenho para textos e códigos.",
@@ -9729,7 +9762,7 @@
       },
       {
         name: "SEMrush",
-        file: "file:///C:/Users/dudua/Desktop/ferramentas%20ninja%20pro/sem-rush.html",
+        file: "ferramentas-ninja-pro/sem-rush.html",
         icon: "🍊",
         category: "seo",
         desc: "O canivete suíço definitivo para SEO tático, auditorias de sites, backlinks e palavras-chave.",
@@ -9738,7 +9771,7 @@
       },
       {
         name: "Similarweb",
-        file: "file:///C:/Users/dudua/Desktop/ferramentas%20ninja%20pro/similarweb.html",
+        file: "ferramentas-ninja-pro/similarweb.html",
         icon: "📊",
         category: "seo",
         desc: "Inteligência de mercado competitiva com estimativas de tráfego, fontes de entrada e audiência.",
@@ -9747,7 +9780,7 @@
       },
       {
         name: "Skynet Chat",
-        file: "file:///C:/Users/dudua/Desktop/ferramentas%20ninja%20pro/skynet-chat.html",
+        file: "ferramentas-ninja-pro/skynet-chat.html",
         icon: "💀",
         category: "ai-general",
         desc: "Conversacional privado focado em privacidade, múltiplos modelos e respostas menos filtradas.",
@@ -9756,7 +9789,7 @@
       },
       {
         name: "Sonauto AI",
-        file: "file:///C:/Users/dudua/Desktop/ferramentas%20ninja%20pro/sonauto.html",
+        file: "ferramentas-ninja-pro/sonauto.html",
         icon: "🎵",
         category: "voz",
         desc: "Criação de músicas com instrumental, letras e vocais cantados hiper-realistas por IA.",
@@ -9765,7 +9798,7 @@
       },
       {
         name: "SpyHero",
-        file: "file:///C:/Users/dudua/Desktop/ferramentas%20ninja%20pro/spyhero.html",
+        file: "ferramentas-ninja-pro/spyhero.html",
         icon: "🛡️",
         category: "espiao",
         desc: "Espião de anúncios Facebook, YouTube e Native Ads para ofertas de afiliados gringos.",
@@ -9774,7 +9807,7 @@
       },
       {
         name: "Studios Monkey",
-        file: "file:///C:/Users/dudua/Desktop/ferramentas%20ninja%20pro/studiomonkey.html",
+        file: "ferramentas-ninja-pro/studiomonkey.html",
         icon: "🐒",
         category: "templates",
         desc: "Pacotes de elementos e efeitos de transições para editores de vídeo em Premiere e After Effects.",
@@ -9783,7 +9816,7 @@
       },
       {
         name: "Submagic Hub",
-        file: "file:///C:/Users/dudua/Desktop/ferramentas%20ninja%20pro/submagic-hub.html",
+        file: "ferramentas-ninja-pro/submagic-hub.html",
         icon: "🔮",
         category: "video",
         desc: "Legendas automáticas dinâmicas com emojis automáticos e efeitos sonoros sincronizados.",
@@ -9792,7 +9825,7 @@
       },
       {
         name: "Syntx AI",
-        file: "file:///C:/Users/dudua/Desktop/ferramentas%20ninja%20pro/syntx.html",
+        file: "ferramentas-ninja-pro/syntx.html",
         icon: "🛠️",
         category: "ai-general",
         desc: "Plataforma que agrega mais de 100 ferramentas de IA no mesmo dashboard para economizar assinaturas.",
@@ -9801,7 +9834,7 @@
       },
       {
         name: "Talking Photos",
-        file: "file:///C:/Users/dudua/Desktop/ferramentas%20ninja%20pro/talking-photos.html",
+        file: "ferramentas-ninja-pro/talking-photos.html",
         icon: "👤",
         category: "voz",
         desc: "Animação de fotos estáticas com sincronia labial para criação rápida de apresentações de marketing.",
@@ -9810,7 +9843,7 @@
       },
       {
         name: "TurboScribe Hub",
-        file: "file:///C:/Users/dudua/Desktop/ferramentas%20ninja%20pro/turboscribe-hub.html",
+        file: "ferramentas-ninja-pro/turboscribe-hub.html",
         icon: "⚡",
         category: "voz",
         desc: "Transcrição hyper-precisa de áudio e vídeo em mais de 98 idiomas com speaker ID.",
@@ -9819,7 +9852,7 @@
       },
       {
         name: "Ubersuggest",
-        file: "file:///C:/Users/dudua/Desktop/ferramentas%20ninja%20pro/ubersuggest.html",
+        file: "ferramentas-ninja-pro/ubersuggest.html",
         icon: "🔍",
         category: "seo",
         desc: "Ferramenta de SEO acessível de Neil Patel para palavras-chave, auditoria técnica e backlinks.",
@@ -9828,7 +9861,7 @@
       },
       {
         name: "ViralFindr Hub",
-        file: "file:///C:/Users/dudua/Desktop/ferramentas%20ninja%20pro/viralfindr-hub.html",
+        file: "ferramentas-ninja-pro/viralfindr-hub.html",
         icon: "📈",
         category: "outros",
         desc: "Rastreador de posts e Reels virais com alto engajamento de concorrentes no Instagram.",
@@ -9837,7 +9870,7 @@
       },
       {
         name: "Voice Clone",
-        file: "file:///C:/Users/dudua/Desktop/ferramentas%20ninja%20pro/voice-clone.html",
+        file: "ferramentas-ninja-pro/voice-clone.html",
         icon: "🗣️",
         category: "voz",
         desc: "Tecnologia generativa de clonagem vocal de alta fidelidade para narração digital.",
@@ -9846,7 +9879,7 @@
       },
       {
         name: "WinningHunter Hub",
-        file: "file:///C:/Users/dudua/Desktop/ferramentas%20ninja%20pro/winninghunter-hub.html",
+        file: "ferramentas-ninja-pro/winninghunter-hub.html",
         icon: "🏹",
         category: "espiao",
         desc: "Rastreador de vendas reais Shopify de lojas concorrentes e espião ilimitado dropshipping.",
@@ -9855,7 +9888,7 @@
       },
       {
         name: "WorldPressIT",
-        file: "file:///C:/Users/dudua/Desktop/ferramentas%20ninja%20pro/worldpressit.html",
+        file: "ferramentas-ninja-pro/worldpressit.html",
         icon: "🌐",
         category: "templates",
         desc: "Marketplace GPL de temas e plugins WordPress premium para testes de design de e-commerce.",
