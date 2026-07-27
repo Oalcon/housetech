@@ -1,16 +1,17 @@
 
         let activeFileId = null;
+        let folders = [];
+        let files = [];
 
-        // Tree structure definitions
-        const defaultFolders = [
+        // Reports Tree definitions
+        const defaultReportsFolders = [
             { id: "folder-hobus", name: "Tiago Hobus" },
             { id: "folder-nucci", name: "Nucci Antoniolo" },
             { id: "folder-email", name: "EMAIL" },
-            { id: "folder-ninja", name: "Ferramentas Ninja Pro" },
             { id: "folder-cadore", name: "Dra. Keila Cadore" }
         ];
 
-        const defaultFiles = [
+        const defaultReportsFiles = [
             { id: "endividamento", name: "Relatório de Endividamento", folderId: "folder-hobus", time: "7m" },
             { id: "serasa", name: "Análise de Copy da Serasa", folderId: "folder-email", time: "9m" },
             { id: "hobus", name: "Auditoria Tiago Hobus", folderId: "folder-hobus", time: "1h" },
@@ -18,14 +19,43 @@
             { id: "adgrid", name: "Estratégia Ad Grid 5x6", folderId: "folder-hobus", time: "2d" },
             { id: "dashboardnucci", name: "Auditoria Geral Consolidada", folderId: "folder-nucci", time: "now" },
             { id: "roteiro_hobus", name: "Roteiro de Reunião", folderId: "folder-hobus", time: "now" },
-            { id: "dashboard_ninja", name: "Painel Ninja Pro", folderId: "folder-ninja", time: "now" },
             { id: "keilacadore", name: "Relatório de Campanha (OAB)", folderId: "folder-cadore", time: "now" },
             { id: "mcc_cadore", name: "Dashboard Google Ads MCC", folderId: "folder-cadore", time: "now" }
         ];
 
-        // Load from localStorage or use defaults
-        let folders = JSON.parse(localStorage.getItem('dashboard_folders')) || defaultFolders;
-        let files = JSON.parse(localStorage.getItem('dashboard_files')) || defaultFiles;
+        // Sessions Tree definitions
+        const defaultSessionsFolders = [
+            { id: "folder-ninja", name: "Ferramentas Ninja Pro" }
+        ];
+
+        const defaultSessionsFiles = [
+            { id: "dashboard_ninja", name: "Painel Ninja Pro", folderId: "folder-ninja", time: "now" }
+        ];
+
+        function loadState() {
+            const mode = window.currentSidebarMode || 'reports';
+            if (mode === 'sessions') {
+                folders = JSON.parse(localStorage.getItem('sessions_folders')) || defaultSessionsFolders;
+                files = JSON.parse(localStorage.getItem('sessions_files')) || defaultSessionsFiles;
+            } else {
+                folders = JSON.parse(localStorage.getItem('dashboard_folders')) || defaultReportsFolders;
+                files = JSON.parse(localStorage.getItem('dashboard_files')) || defaultReportsFiles;
+            }
+        }
+
+        function saveState() {
+            const mode = window.currentSidebarMode || 'reports';
+            if (mode === 'sessions') {
+                localStorage.setItem('sessions_folders', JSON.stringify(folders));
+                localStorage.setItem('sessions_files', JSON.stringify(files));
+            } else {
+                localStorage.setItem('dashboard_folders', JSON.stringify(folders));
+                localStorage.setItem('dashboard_files', JSON.stringify(files));
+            }
+        }
+
+        // Initial load
+        loadState();
 
         // Removed automatic synchronization of default folders/files to allow permanent deletion.
 
@@ -181,7 +211,7 @@
             if (name) {
                 const folderId = 'folder-' + Date.now();
                 folders.push({ id: folderId, name: name });
-                localStorage.setItem('dashboard_folders', JSON.stringify(folders));
+                saveState();
                 hideNewFolderForm();
                 renderSidebarTree();
             }
@@ -288,7 +318,7 @@
                 } else {
                     file.folderId = folderId; // Move to folder
                 }
-                localStorage.setItem('dashboard_files', JSON.stringify(files));
+                saveState();
                 renderSidebarTree();
             }
         }
@@ -302,7 +332,7 @@
             const newName = prompt("Digite o novo nome da pasta:", folder.name);
             if (newName && newName.trim()) {
                 folder.name = newName.trim();
-                localStorage.setItem('dashboard_folders', JSON.stringify(folders));
+                saveState();
                 renderSidebarTree();
             }
         }
@@ -315,8 +345,7 @@
                     if (file.folderId === folderId) file.folderId = null;
                 });
                 folders = folders.filter(f => f.id !== folderId);
-                localStorage.setItem('dashboard_folders', JSON.stringify(folders));
-                localStorage.setItem('dashboard_files', JSON.stringify(files));
+                saveState();
                 renderSidebarTree();
             }
         }
@@ -378,7 +407,7 @@
             const file = files.find(f => f.id === fileId);
             if (file) {
                 file.folderId = targetFolderId;
-                localStorage.setItem('dashboard_files', JSON.stringify(files));
+                saveState();
                 renderSidebarTree();
             }
         }
@@ -391,7 +420,7 @@
 
             if (confirm("Tem certeza que deseja excluir o relatório '" + file.name + "'?")) {
                 files = files.filter(f => f.id !== fileId);
-                localStorage.setItem('dashboard_files', JSON.stringify(files));
+                saveState();
                 
                 if (activeFileId === fileId) {
                     const activeFrame = document.getElementById(`iframe-${fileId}`);
@@ -433,7 +462,7 @@
                 if (newName) {
                     const file = files.find(f => f.id === fileId);
                     file.name = newName;
-                    localStorage.setItem('dashboard_files', JSON.stringify(files));
+                    saveState();
                     if (textSpan) textSpan.innerText = newName;
                     
                     if (activeFileId === fileId) {
@@ -496,6 +525,7 @@
             
             if (isReports || isFerramentas) {
                 window.currentSidebarMode = isFerramentas ? 'sessions' : 'reports';
+                loadState();
                 renderSidebarTree();
                 if (secondarySidebar) {
                     secondarySidebar.classList.remove('collapsed');
