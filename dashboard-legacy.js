@@ -33,6 +33,15 @@
         ];
 
         function loadState() {
+            // Force reset to apply new split architecture
+            if (localStorage.getItem('dashboard_version') !== 'v2') {
+                localStorage.removeItem('dashboard_folders');
+                localStorage.removeItem('dashboard_files');
+                localStorage.removeItem('sessions_folders');
+                localStorage.removeItem('sessions_files');
+                localStorage.setItem('dashboard_version', 'v2');
+            }
+
             const mode = window.currentSidebarMode || 'reports';
             if (mode === 'sessions') {
                 folders = JSON.parse(localStorage.getItem('sessions_folders')) || defaultSessionsFolders;
